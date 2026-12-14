@@ -1,0 +1,31 @@
+{
+  "openapi_target_standard": "3.1.0",
+  "organization": "WORLD-OF-METARANG",
+  "total_specs": 4,
+  "specifications": [
+    {
+      "source_repo": "core-microservices",
+      "source_path": "openapi/openapi.yaml",
+      "canonical_path": "openapi/core-microservices/openapi.yaml",
+      "format": "yaml"
+    },
+    {
+      "source_repo": "sso-core",
+      "source_path": "internal/transport/httpapi/openapi_operations.json",
+      "canonical_path": "openapi/sso-core/openapi_operations.json",
+      "format": "json"
+    },
+    {
+      "source_repo": "admin-panel",
+      "source_path": "docs/content-webhooks.openapi.json",
+      "canonical_path": "openapi/admin-panel/content-webhooks.openapi.json",
+      "format": "json"
+    },
+    {
+      "source_repo": "shop-3d-api",
+      "source_path": "openapi.yaml",
+      "canonical_path": "openapi/shop-3d-api/openapi.yaml",
+      "format": "yaml"
+    }
+  ]
+}

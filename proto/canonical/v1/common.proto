@@ -1,0 +1,22 @@
+syntax = "proto3";
+
+package metarang.canonical.v1;
+
+option go_package = "github.com/WORLD-OF-METARANG/shared-contracts/proto/canonical/v1;canonicalv1";
+
+// Canonical envelope shared between core-microservices and world-3d-server
+message PaginationRequest {
+  int32 page = 1;
+  int32 page_size = 2;
+}
+
+message CitizenIdentityRef {
+  string citizen_id = 1; // e.g. HM-2000001
+  string user_uuid = 2;
+}
+
+message StandardStatus {
+  int32 code = 1;
+  string message = 2;
+  string trace_id = 3;
+}

@@ -1,0 +1,83 @@
+{
+  "version": "1.0.0",
+  "total_contracts": 11,
+  "contracts": [
+    {
+      "contractName": "BatchUserStorage",
+      "file": "abis/BatchUserStorage.abi.json",
+      "legacySourceFile": "blockchain-abi/BatchUserStorage.abi",
+      "functionCount": 7,
+      "eventCount": 3
+    },
+    {
+      "contractName": "LevelAssets1155",
+      "file": "abis/LevelAssets1155.abi.json",
+      "legacySourceFile": "blockchain-abi/LevelAssets1155.abi",
+      "functionCount": 23,
+      "eventCount": 9
+    },
+    {
+      "contractName": "LevelKeyNFT",
+      "file": "abis/LevelKeyNFT.abi.json",
+      "legacySourceFile": "blockchain-abi/LevelKeyNFT.abi",
+      "functionCount": 24,
+      "eventCount": 7
+    },
+    {
+      "contractName": "LevelRewardNFT",
+      "file": "abis/LevelRewardNFT.abi.json",
+      "legacySourceFile": "blockchain-abi/LevelRewardNFT.abi",
+      "functionCount": 24,
+      "eventCount": 7
+    },
+    {
+      "contractName": "LevelRewardNFTLegacy",
+      "file": "abis/LevelRewardNFTLegacy.abi.json",
+      "legacySourceFile": "blockchain-abi/LevelRewardNFT_ABI.json.txt",
+      "functionCount": 22,
+      "eventCount": 6
+    },
+    {
+      "contractName": "UniswapV3Liquidity",
+      "file": "abis/UniswapV3Liquidity.abi.json",
+      "legacySourceFile": "blockchain-abi/LqABI.json.txt",
+      "functionCount": 2,
+      "eventCount": 0
+    },
+    {
+      "contractName": "PSCToken",
+      "file": "abis/PSCToken.abi.json",
+      "legacySourceFile": "blockchain-abi/PSC_ABI.json.txt",
+      "functionCount": 11,
+      "eventCount": 2
+    },
+    {
+      "contractName": "CitizenLevelsPele",
+      "file": "abis/CitizenLevelsPele.abi.json",
+      "legacySourceFile": "blockchain-abi/Pele.jason.txt",
+      "functionCount": 1,
+      "eventCount": 0
+    },
+    {
+      "contractName": "UserStorage",
+      "file": "abis/UserStorage.abi.json",
+      "legacySourceFile": "blockchain-abi/UserStorage.abi",
+      "functionCount": 8,
+      "eventCount": 4
+    },
+    {
+      "contractName": "WhitelistWithLevelsAdvanced",
+      "file": "abis/WhitelistWithLevelsAdvanced.abi.json",
+      "legacySourceFile": "blockchain-abi/WhitelistWithLevelsAdvanced.abi",
+      "functionCount": 13,
+      "eventCount": 4
+    },
+    {
+      "contractName": "CitizenLevelCore",
+      "file": "abis/CitizenLevelCore.abi.json",
+      "legacySourceFile": "blockchain-abi/levelABI.json.txt",
+      "functionCount": 1,
+      "eventCount": 0
+    }
+  ]
+}

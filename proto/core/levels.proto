@@ -1,0 +1,324 @@
+syntax = "proto3";
+
+package levels;
+
+option go_package = "metarang/shared/pb/levels";
+
+// LevelService handles user level progression
+service LevelService {
+  rpc GetUserLevel(GetUserLevelRequest) returns (UserLevelResponse);
+  rpc GetAllLevels(GetAllLevelsRequest) returns (LevelsResponse);
+  rpc GetLevel(GetLevelRequest) returns (LevelResponse);
+  rpc GetLevelMetadata(GetLevelMetadataRequest) returns (GetLevelMetadataResponse);
+  rpc GetLevelGeneralInfo(GetLevelGeneralInfoRequest) returns (LevelGeneralInfoResponse);
+  rpc GetLevelGem(GetLevelGemRequest) returns (LevelGemResponse);
+  rpc GetLevelGift(GetLevelGiftRequest) returns (LevelGiftResponse);
+  rpc GetLevelLicenses(GetLevelLicensesRequest) returns (LevelLicensesResponse);
+  rpc GetLevelPrizes(GetLevelPrizesRequest) returns (LevelPrizesResponse);
+  rpc ClaimPrize(ClaimPrizeRequest) returns (ClaimPrizeResponse);
+}
+
+// ActivityService handles user activity tracking
+service ActivityService {
+  rpc LogActivity(LogActivityRequest) returns (LogActivityResponse);
+  rpc GetUserActivities(GetUserActivitiesRequest) returns (UserActivitiesResponse);
+  rpc UpdateActivityScore(UpdateActivityScoreRequest) returns (UpdateActivityScoreResponse);
+  rpc RecordTrade(RecordTradeRequest) returns (RecordTradeResponse);
+  rpc RecordDeposit(RecordDepositRequest) returns (RecordDepositResponse);
+  rpc RecordFollower(RecordFollowerRequest) returns (RecordFollowerResponse);
+}
+
+// Level Messages
+
+message GetUserLevelRequest {
+  uint64 user_id = 1;
+}
+
+message UserLevelResponse {
+  Level latest_level = 1;
+  repeated Level previous_levels = 2;
+  int32 score_percentage_to_next_level = 3;
+  int32 user_score = 4;
+}
+
+message GetAllLevelsRequest {}
+
+message LevelsResponse {
+  repeated Level levels = 1;
+}
+
+message GetLevelRequest {
+  uint64 level_id = 1;
+  string level_slug = 2;
+}
+
+message LevelResponse {
+  Level level = 1;
+}
+
+message GetLevelMetadataRequest {
+  repeated uint64 level_ids = 1;
+}
+
+message GetLevelMetadataResponse {
+  // Missing level IDs are omitted.
+  repeated LevelMetadata levels = 1;
+}
+
+message LevelMetadata {
+  uint64 id = 1;
+  string slug = 2;
+  int32 score = 3;
+  LevelGem gem = 4;
+}
+
+message Level {
+  uint64 id = 1;
+  string name = 2;
+  string slug = 3;
+  int32 score = 4;
+  string image_url = 5;
+  string background_image = 6;
+  LevelGeneralInfo general_info = 7;
+  LevelPrize prize = 8;
+  LevelGem gem = 9;
+  LevelGift gift = 10;
+  LevelLicense licenses = 11;
+  string gem_png_image = 12;
+}
+
+message LevelGeneralInfo {
+  uint64 id = 1;
+  uint64 level_id = 2;
+  int32 score = 3;
+  string rank = 4;
+  string description = 5;
+  string subcategories = 6;
+  string persian_font = 7;
+  string english_font = 8;
+  string file_volume = 9;
+  string used_colors = 10;
+  string points = 11;
+  string lines = 12;
+  bool has_animation = 13;
+  string designer = 14;
+  string model_designer = 15;
+  string creation_date = 16;
+  string png_file = 17;
+  string fbx_file = 18;
+  string gif_file = 19;
+}
+
+message LevelPrize {
+  uint64 id = 1;
+  uint64 level_id = 2;
+  string psc = 3;
+  string blue = 4;
+  string red = 5;
+  string yellow = 6;
+  int64 effect = 7;
+  string satisfaction = 8;
+  string created_at = 9; // Jalali formatted date
+}
+
+message LevelGem {
+  uint64 id = 1;
+  uint64 level_id = 2;
+  string name = 3;
+  string description = 4;
+  string thread = 5;
+  int32 points = 6;
+  string volume = 7;
+  string color = 8;
+  bool has_animation = 9;
+  int32 lines = 10;
+  string png_file = 11;
+  string fbx_file = 12;
+  bool encryption = 13;
+  string designer = 14;
+}
+
+message LevelGift {
+  uint64 id = 1;
+  uint64 level_id = 2;
+  string name = 3;
+  string description = 4;
+  int32 monthly_capacity_count = 5;
+  bool store_capacity = 6;
+  bool sell_capacity = 7;
+  string features = 8;
+  bool sell = 9;
+  bool vod_document_registration = 10;
+  string seller_link = 11;
+  string designer = 12;
+  string three_d_model_volume = 13;
+  int32 three_d_model_points = 14;
+  int32 three_d_model_lines = 15;
+  bool has_animation = 16;
+  string png_file = 17;
+  string fbx_file = 18;
+  string gif_file = 19;
+  bool rent = 20;
+  int32 vod_count = 21;
+  string start_vod_id = 22;
+  string end_vod_id = 23;
+}
+
+message LevelLicense {
+  uint64 id = 1;
+  uint64 level_id = 2;
+  bool create_union = 3;
+  bool add_memeber_to_union = 4;
+  bool observation_license = 5;
+  bool gate_license = 6;
+  bool lawyer_license = 7;
+  bool city_counsile_entry = 8;
+  bool establish_special_residential_property = 9;
+  bool establish_property_on_surface = 10;
+  bool judge_entry = 11;
+  bool upload_image = 12;
+  bool delete_image = 13;
+  bool inter_level_general_points = 14;
+  bool inter_level_special_points = 15;
+  bool rent_out_satisfaction = 16;
+  bool access_to_answer_questions_unit = 17;
+  bool create_challenge_questions = 18;
+  bool upload_music = 19;
+}
+
+message GetLevelGeneralInfoRequest {
+  uint64 level_id = 1;
+  string level_slug = 2;
+}
+
+message LevelGeneralInfoResponse {
+  LevelGeneralInfo general_info = 1;
+}
+
+message GetLevelGemRequest {
+  uint64 level_id = 1;
+  string level_slug = 2;
+}
+
+message LevelGemResponse {
+  LevelGem gem = 1;
+}
+
+message GetLevelGiftRequest {
+  uint64 level_id = 1;
+  string level_slug = 2;
+}
+
+message LevelGiftResponse {
+  LevelGift gift = 1;
+}
+
+message GetLevelLicensesRequest {
+  uint64 level_id = 1;
+  string level_slug = 2;
+}
+
+message LevelLicensesResponse {
+  LevelLicense licenses = 1;
+}
+
+message GetLevelPrizesRequest {
+  uint64 level_id = 1;
+  string level_slug = 2;
+}
+
+message LevelPrizesResponse {
+  LevelPrize prize = 1;
+}
+
+message ClaimPrizeRequest {
+  uint64 user_id = 1;
+  uint64 level_id = 2;
+}
+
+message ClaimPrizeResponse {
+  bool success = 1;
+  string message = 2;
+}
+
+// Activity Messages
+
+message LogActivityRequest {
+  uint64 user_id = 1;
+  string event_type = 2; // login, logout, trade, etc.
+  string ip = 3;
+  string device = 4;
+}
+
+message LogActivityResponse {
+  bool success = 1;
+  uint64 activity_id = 2;
+}
+
+message GetUserActivitiesRequest {
+  uint64 user_id = 1;
+  int32 limit = 2;
+}
+
+message UserActivitiesResponse {
+  repeated UserActivity activities = 1;
+  UserLog user_log = 2;
+}
+
+message UserActivity {
+  uint64 id = 1;
+  uint64 user_id = 2;
+  string start = 3; // timestamp
+  string end = 4; // timestamp
+  int32 total = 5; // minutes
+  string ip = 6;
+}
+
+message UserLog {
+  uint64 id = 1;
+  uint64 user_id = 2;
+  string transactions_count = 3; // as string for precision
+  string followers_count = 4;
+  string deposit_amount = 5;
+  string activity_hours = 6;
+  string score = 7;
+}
+
+message UpdateActivityScoreRequest {
+  uint64 user_id = 1;
+}
+
+message UpdateActivityScoreResponse {
+  bool success = 1;
+  int32 new_score = 2;
+  bool level_up = 3;
+  uint64 new_level_id = 4;
+}
+
+message RecordTradeRequest {
+  uint64 user_id = 1;
+  string irr_amount = 2;
+  string psc_amount = 3;
+}
+
+message RecordTradeResponse {
+  bool success = 1;
+}
+
+message RecordDepositRequest {
+  uint64 user_id = 1;
+  string amount = 2;
+}
+
+message RecordDepositResponse {
+  bool success = 1;
+}
+
+message RecordFollowerRequest {
+  uint64 user_id = 1;
+}
+
+message RecordFollowerResponse {
+  bool success = 1;
+}
+
