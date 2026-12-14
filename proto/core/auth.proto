@@ -1,0 +1,997 @@
+syntax = "proto3";
+
+package auth;
+
+option go_package = "metarang/shared/pb/auth";
+
+import "google/protobuf/timestamp.proto";
+import "google/protobuf/empty.proto";
+
+// Auth Service - handles authentication and authorization
+service AuthService {
+  rpc Register(RegisterRequest) returns (RegisterResponse);
+  rpc Redirect(RedirectRequest) returns (RedirectResponse);
+  rpc Callback(CallbackRequest) returns (CallbackResponse);
+  rpc GetMe(GetMeRequest) returns (UserResponse);
+  rpc Logout(LogoutRequest) returns (google.protobuf.Empty);
+  rpc ValidateToken(ValidateTokenRequest) returns (ValidateTokenResponse);
+  rpc RequestAccountSecurity(RequestAccountSecurityRequest) returns (google.protobuf.Empty);
+  rpc VerifyAccountSecurity(VerifyAccountSecurityRequest) returns (google.protobuf.Empty);
+  // CheckAccountSecurity reports whether the user's account security window is currently unlocked.
+  rpc CheckAccountSecurity(CheckAccountSecurityRequest) returns (CheckAccountSecurityResponse);
+  rpc SendMobileChangeCode(SendMobileChangeCodeRequest) returns (google.protobuf.Empty);
+  rpc VerifyMobileChange(VerifyMobileChangeRequest) returns (google.protobuf.Empty);
+}
+
+// User Service - handles user profile and settings
+service UserService {
+  rpc GetUser(GetUserRequest) returns (User);
+  rpc UpdateProfile(UpdateProfileRequest) returns (User);
+  rpc ListUsers(ListUsersRequest) returns (ListUsersResponse);
+  rpc GetUserLevels(GetUserLevelsRequest) returns (GetUserLevelsResponse);
+  rpc GetUserProfile(GetUserProfileRequest) returns (GetUserProfileResponse);
+  rpc GetUserWallet(GetUserWalletRequest) returns (UserWalletResponse);
+  rpc GetUserLevel(GetUserLevelRequest) returns (UserLevelResponse);
+  rpc GetProfileLimitations(GetProfileLimitationsRequest) returns (GetProfileLimitationsResponse);
+  rpc GetUserFeaturesCount(GetUserFeaturesCountRequest) returns (GetUserFeaturesCountResponse);
+}
+
+// Profile Limitation Service - handles profile limitations between users
+service ProfileLimitationService {
+  rpc CreateProfileLimitation(CreateProfileLimitationRequest) returns (ProfileLimitationResponse);
+  rpc UpdateProfileLimitation(UpdateProfileLimitationRequest) returns (ProfileLimitationResponse);
+  rpc DeleteProfileLimitation(DeleteProfileLimitationRequest) returns (google.protobuf.Empty);
+}
+
+// KYC Service - handles KYC verification
+service KYCService {
+  rpc GetKYC(GetKYCRequest) returns (KYCResponse);
+  rpc UpdateKYC(UpdateKYCRequest) returns (KYCResponse);
+  rpc ListBankAccounts(ListBankAccountsRequest) returns (ListBankAccountsResponse);
+  rpc CreateBankAccount(CreateBankAccountRequest) returns (BankAccountResponse);
+  rpc GetBankAccount(GetBankAccountRequest) returns (BankAccountResponse);
+  rpc UpdateBankAccount(UpdateBankAccountRequest) returns (BankAccountResponse);
+  rpc DeleteBankAccount(DeleteBankAccountRequest) returns (google.protobuf.Empty);
+}
+
+// Citizen Service - handles public citizen profile endpoints (no authentication required)
+service CitizenService {
+  rpc GetCitizenProfile(GetCitizenProfileRequest) returns (CitizenProfileResponse);
+  rpc GetCitizenReferrals(GetCitizenReferralsRequest) returns (CitizenReferralsResponse);
+  rpc GetCitizenReferralChart(GetCitizenReferralChartRequest) returns (CitizenReferralChartResponse);
+  // Lightweight identity + privacy for public citizen feature assets
+  rpc GetCitizenUserInfo(GetCitizenUserInfoRequest) returns (GetCitizenUserInfoResponse);
+  rpc GetCitizenLevel(GetCitizenLevelRequest) returns (GetCitizenLevelResponse);
+}
+
+// PersonalInfo Service - handles personal information endpoints
+service PersonalInfoService {
+  rpc GetPersonalInfo(GetPersonalInfoRequest) returns (GetPersonalInfoResponse);
+  rpc UpdatePersonalInfo(UpdatePersonalInfoRequest) returns (google.protobuf.Empty);
+}
+
+// ProfilePhoto Service - handles user profile photo management
+service ProfilePhotoService {
+  rpc ListProfilePhotos(ListProfilePhotosRequest) returns (ListProfilePhotosResponse);
+  rpc UploadProfilePhoto(UploadProfilePhotoRequest) returns (ProfilePhotoResponse);
+  rpc GetProfilePhoto(GetProfilePhotoRequest) returns (ProfilePhotoResponse);
+  rpc DeleteProfilePhoto(DeleteProfilePhotoRequest) returns (google.protobuf.Empty);
+}
+
+// Settings Service - handles user settings and preferences
+service SettingsService {
+  rpc GetSettings(GetSettingsRequest) returns (GetSettingsResponse);
+  rpc UpdateSettings(UpdateSettingsRequest) returns (google.protobuf.Empty);
+  rpc GetGeneralSettings(GetGeneralSettingsRequest) returns (GetGeneralSettingsResponse);
+  rpc UpdateGeneralSettings(UpdateGeneralSettingsRequest) returns (UpdateGeneralSettingsResponse);
+  rpc GetPrivacySettings(GetPrivacySettingsRequest) returns (GetPrivacySettingsResponse);
+  rpc UpdatePrivacySettings(UpdatePrivacySettingsRequest) returns (google.protobuf.Empty);
+}
+
+// UserEvents Service - handles user security events and reports
+service UserEventsService {
+  rpc ListUserEvents(ListUserEventsRequest) returns (ListUserEventsResponse);
+  rpc GetUserEvent(GetUserEventRequest) returns (GetUserEventResponse);
+  rpc ReportUserEvent(ReportUserEventRequest) returns (UserEventReportResponse);
+  rpc SendReportResponse(SendReportResponseRequest) returns (UserEventReportResponseResponse);
+  rpc CloseEventReport(CloseEventReportRequest) returns (google.protobuf.Empty);
+}
+
+// ============== Messages ==============
+
+message User {
+  uint64 id = 1;
+  string name = 2;
+  string email = 3;
+  string phone = 4;
+  string code = 5;
+  uint64 referrer_id = 6;
+  int32 score = 7;
+  google.protobuf.Timestamp last_seen = 8;
+  google.protobuf.Timestamp created_at = 9;
+  google.protobuf.Timestamp email_verified_at = 10;
+  google.protobuf.Timestamp phone_verified_at = 11;
+  string access_token = 12;
+  string refresh_token = 13;
+  string token_type = 14;
+  int64 expires_in = 15;
+  string ip = 16;
+}
+
+message KYC {
+  uint64 id = 1;
+  uint64 user_id = 2;
+  string fname = 3;
+  string lname = 4;
+  string full_name = 5;
+  int32 status = 6;
+  string birthdate = 7;
+  string national_code = 8;
+  google.protobuf.Timestamp created_at = 9;
+  google.protobuf.Timestamp updated_at = 10;
+}
+
+message Settings {
+  uint64 id = 1;
+  uint64 user_id = 2;
+  bool status = 3;
+  bool level = 4;
+  bool details = 5;
+  uint32 checkout_days_count = 6;
+  int32 automatic_logout = 7;
+  map<string, int32> privacy = 8; // key -> 0|1 (0=private, 1=public)
+  map<string, bool> notifications = 9; // channel -> bool
+}
+
+message Image {
+  uint64 id = 1;
+  string url = 2;
+  string imageable_type = 3;
+  uint64 imageable_id = 4;
+}
+
+message Notification {
+  string id = 1;
+  string type = 2;
+  string data = 3;
+  google.protobuf.Timestamp created_at = 4;
+  google.protobuf.Timestamp read_at = 5;
+}
+
+message LevelGem {
+  string png_file = 1; // Level gem PNG file URL (admin panel prepended)
+}
+
+message Level {
+  uint64 id = 1;
+  string title = 2;
+  string description = 3;
+  int32 score = 4;
+  string slug = 5;        // Level slug (e.g., "beginner")
+  string image_url = 6;   // Level image URL (admin panel prepended)
+  LevelGem gem = 7;
+}
+
+// ============== Request/Response Messages ==============
+
+message RegisterRequest {
+  string back_url = 1;
+  string referral = 2;
+}
+
+message RegisterResponse {
+  string url = 1;
+}
+
+message RedirectRequest {
+  string redirect_to = 1;  // Optional redirect URL (preferred over back_url)
+  string back_url = 2;      // Optional fallback redirect URL
+}
+
+message RedirectResponse {
+  string url = 1;
+}
+
+message CallbackRequest {
+  string state = 1;
+  string code = 2;
+  bool wallet_login = 3;
+}
+
+message CallbackResponse {
+  string token = 1;
+  int32 expires_at = 2;
+  string redirect_url = 3;
+}
+
+message GetMeRequest {
+  string token = 1;
+}
+
+message UserResponse {
+  uint64 id = 1;
+  string name = 2;
+  string token = 3;
+  string access_token = 4;
+  int32 automatic_logout = 5;
+  string code = 6;
+  Level level = 7;
+  string image = 8;
+  int32 unread_notifications_count = 9;
+  double socre_percentage_to_next_level = 10;
+  reserved 11;
+  reserved "unasnwered_questions_count";
+  double hourly_profit_time_percentage = 12;
+  bool verified_kyc = 13;
+  string birthdate = 14;
+  bool has_wallet = 15;
+  string wallet_address = 16;
+  bool wallet_login = 17;
+}
+
+message LogoutRequest {
+  string token = 1;
+}
+
+message ValidateTokenRequest {
+  string token = 1;
+}
+
+message ValidateTokenResponse {
+  bool valid = 1;
+  uint64 user_id = 2;
+  string email = 3;
+  bool wallet_login = 4;
+}
+
+message RequestAccountSecurityRequest {
+  uint64 user_id = 1;
+  int32 time_minutes = 2;
+  string phone = 3;
+}
+
+message VerifyAccountSecurityRequest {
+  uint64 user_id = 1;
+  string code = 2;
+  string ip = 3;
+  string user_agent = 4;
+}
+
+message CheckAccountSecurityRequest {
+  uint64 user_id = 1;
+}
+
+message CheckAccountSecurityResponse {
+  // unlocked is true when no security record exists, or when the unlock window is still valid.
+  bool unlocked = 1;
+}
+
+message SendMobileChangeCodeRequest {
+  uint64 user_id = 1;
+  string mobile = 2;
+}
+
+message VerifyMobileChangeRequest {
+  uint64 user_id = 1;
+  string code = 2;
+  string ip = 3;
+  string user_agent = 4;
+}
+
+message GetUserRequest {
+  uint64 user_id = 1;
+}
+
+message UpdateProfileRequest {
+  uint64 user_id = 1;
+  string name = 2;
+  string email = 3;
+  string phone = 4;
+}
+
+message GetUserWalletRequest {
+  uint64 user_id = 1;
+}
+
+message UserWalletResponse {
+  string psc = 1;
+  string irr = 2;
+  string red = 3;
+  string blue = 4;
+  string yellow = 5;
+  string satisfaction = 6;
+  double effect = 7;
+}
+
+message GetUserLevelRequest {
+  uint64 user_id = 1;
+}
+
+message UserLevelResponse {
+  Level level = 1;
+  int32 score = 2;
+  double percentage_to_next = 3;
+}
+
+message GetKYCRequest {
+  uint64 user_id = 1;
+}
+
+message UpdateKYCRequest {
+  uint64 user_id = 1;
+  string fname = 2;
+  string lname = 3;
+  string melli_code = 4;
+  string birthdate = 5; // Jalali date format: Y/m/d
+  string province = 6;
+  bytes melli_card_data = 7; // Image file data (PNG/JPEG, max 5MB)
+  string melli_card_filename = 8; // Original filename
+  string melli_card_content_type = 9; // MIME type (image/png, image/jpeg)
+  VideoInfo video = 10;
+  uint64 verify_text_id = 11;
+  string gender = 12; // male, female, other
+}
+
+message VideoInfo {
+  string path = 1;
+  string name = 2;
+}
+
+message KYCResponse {
+  uint64 id = 1;
+  string melli_card = 2;
+  string fname = 3;
+  string lname = 4;
+  string melli_code = 5;
+  string birthdate = 6; // Jalali date format: Y/m/d
+  string province = 7;
+  int32 status = 8;
+  string video = 9;
+  string errors = 10;
+  string gender = 11;
+}
+
+message ListBankAccountsRequest {
+  uint64 user_id = 1;
+}
+
+message ListBankAccountsResponse {
+  repeated BankAccountResponse data = 1;
+}
+
+message CreateBankAccountRequest {
+  uint64 user_id = 1;
+  string bank_name = 2;
+  string shaba_num = 3;
+  string card_num = 4;
+}
+
+message GetBankAccountRequest {
+  uint64 user_id = 1;
+  uint64 bank_account_id = 2;
+}
+
+message UpdateBankAccountRequest {
+  uint64 user_id = 1;
+  uint64 bank_account_id = 2;
+  string bank_name = 3;
+  string shaba_num = 4;
+  string card_num = 5;
+}
+
+message DeleteBankAccountRequest {
+  uint64 user_id = 1;
+  uint64 bank_account_id = 2;
+}
+
+message BankAccountResponse {
+  uint64 id = 1;
+  string bank_name = 2;
+  string shaba_num = 3;
+  string card_num = 4;
+  int32 status = 5;
+  string errors = 6;
+}
+
+// ============== Citizen Service Messages ==============
+
+message GetCitizenProfileRequest {
+  string code = 1; // Case-insensitive citizen code
+}
+
+message CitizenProfileResponse {
+  repeated ProfilePhoto profile_photos = 1;
+  CitizenKYC kyc = 2;
+  string code = 3;
+  string name = 4;
+  string position = 5;
+  string registered_at = 6; // Jalali format
+  CitizenCustoms customs = 7;
+  int32 score = 8;
+  double score_percentage_to_next_level = 9;
+  CitizenLevel current_level = 10;
+  repeated CitizenLevel achieved_levels = 11;
+  string avatar = 12;
+}
+
+message ProfilePhoto {
+  uint64 id = 1;
+  string url = 2;
+}
+
+message CitizenKYC {
+  string nationality = 1; // URL to flag image
+  string fname = 2;
+  string lname = 3;
+  string birth_date = 4; // Jalali format
+  string phone = 5;
+  string email = 6;
+  string address = 7;
+}
+
+message CitizenCustoms {
+  string occupation = 1;
+  string education = 2;
+  string loved_city = 3;
+  string loved_country = 4;
+  string loved_language = 5;
+  string prediction = 6;
+  string memory = 7;
+  string about = 8;
+  map<string, string> passions = 9;
+  string problem_solving = 10;
+}
+
+message CitizenLevel {
+  uint64 id = 1;
+  string name = 2;
+  string slug = 3;
+  int32 score = 4;
+  string image = 5;
+}
+
+message GetCitizenReferralsRequest {
+  string code = 1; // Case-insensitive citizen code
+  string search = 2; // Optional search query
+  int32 page = 3; // Page number (default: 1)
+}
+
+message CitizenReferralsResponse {
+  repeated CitizenReferral data = 1;
+  PaginationMeta meta = 2;
+}
+
+message CitizenReferral {
+  uint64 id = 1;
+  string code = 2;
+  string name = 3;
+  string image = 4; // Profile photo URL
+  repeated ReferrerOrder referrer_orders = 5;
+}
+
+message ReferrerOrder {
+  uint64 id = 1;
+  int64 amount = 2; // bigint in database
+  string created_at = 3; // Jalali format Y-m-d H:i:s
+}
+
+message PaginationMeta {
+  int32 current_page = 1;
+  string next_page_url = 2;
+  string prev_page_url = 3;
+}
+
+message GetCitizenReferralChartRequest {
+  string code = 1; // Case-insensitive citizen code
+  string range = 2; // daily, weekly, monthly, yearly (default: daily)
+}
+
+message CitizenReferralChartResponse {
+  ReferralChartData data = 1;
+}
+
+message ReferralChartData {
+  string total_referrals_count = 1; // Stringified count
+  string total_referral_orders_amount = 2; // Stringified sum
+  repeated ChartDataPoint chart_data = 3;
+}
+
+message ChartDataPoint {
+  string label = 1; // Jalali date: Y/m for yearly/monthly, Y/m/d for daily/weekly
+  int32 count = 2;
+  int64 total_amount = 3; // bigint in database
+}
+
+message GetCitizenUserInfoRequest {
+  string code = 1; // Case-insensitive citizen code
+}
+
+message GetCitizenUserInfoResponse {
+  uint64 user_id = 1;
+  map<string, int32> privacy = 2; // privacy_key -> 0|1
+}
+
+message GetCitizenLevelRequest {
+  string code = 1; // Case-insensitive citizen code
+}
+
+message GetCitizenLevelResponse {
+  CitizenLevelSummary level = 1;
+}
+
+message CitizenLevelSummary {
+  string slug = 1;
+  string score = 2;
+}
+
+// ============== PersonalInfo Service Messages ==============
+
+message GetPersonalInfoRequest {
+  uint64 user_id = 1;
+}
+
+message GetPersonalInfoResponse {
+  PersonalInfoData data = 1;
+}
+
+message PersonalInfoData {
+  string occupation = 1;
+  string education = 2;
+  string memory = 3;
+  string loved_city = 4;
+  string loved_country = 5;
+  string loved_language = 6;
+  string problem_solving = 7;
+  string prediction = 8;
+  string about = 9;
+  map<string, bool> passions = 10; // passion_key -> boolean value
+}
+
+message UpdatePersonalInfoRequest {
+  uint64 user_id = 1;
+  string occupation = 2; // nullable, max 255
+  string education = 3; // nullable, max 255
+  string memory = 4; // nullable, max 2000
+  string loved_city = 5; // nullable, max 255
+  string loved_country = 6; // nullable, max 255
+  string loved_language = 7; // nullable, max 255
+  string problem_solving = 8; // nullable, max 2000
+  string prediction = 9; // nullable, max 10000
+  string about = 10; // nullable, max 10000
+  map<string, bool> passions = 11; // nullable, passion_key -> boolean
+}
+
+// ============== Profile Limitation Service Messages ==============
+
+// Optional bools distinguish omitted keys from explicit false.
+message ProfileLimitationOptions {
+  optional bool follow = 1;
+  optional bool send_message = 2;
+  optional bool share = 3;
+  optional bool send_ticket = 4;
+  optional bool view_profile_images = 5;
+  optional bool view_features_locations = 6;
+}
+
+message ProfileLimitation {
+  uint64 id = 1;
+  uint64 limiter_user_id = 2;
+  uint64 limited_user_id = 3;
+  ProfileLimitationOptions options = 4;
+  // Present only when the caller is the limiter. Empty string means a null/cleared note.
+  optional string note = 5;
+  google.protobuf.Timestamp created_at = 6;
+  google.protobuf.Timestamp updated_at = 7;
+}
+
+message CreateProfileLimitationRequest {
+  uint64 limiter_user_id = 1;
+  uint64 limited_user_id = 2;
+  ProfileLimitationOptions options = 3; // Required; must not be nil
+  optional string note = 4; // Optional, max 500 characters
+}
+
+message UpdateProfileLimitationRequest {
+  uint64 limitation_id = 1;
+  uint64 limiter_user_id = 2;
+  ProfileLimitationOptions options = 3; // Required; must not be nil
+  // Unset: retain existing note. Set (including empty): replace/clear note.
+  optional string note = 4;
+}
+
+message DeleteProfileLimitationRequest {
+  uint64 limitation_id = 1;
+  uint64 limiter_user_id = 2;
+}
+
+message GetProfileLimitationsRequest {
+  uint64 caller_user_id = 1;
+  uint64 target_user_id = 2;
+}
+
+message ProfileLimitationResponse {
+  ProfileLimitation data = 1;
+}
+
+message GetProfileLimitationsResponse {
+  ProfileLimitation data = 1; // Empty if no limitation exists
+}
+
+// ============== ProfilePhoto Service Messages ==============
+
+message ListProfilePhotosRequest {
+  uint64 user_id = 1; // Authenticated user ID
+}
+
+message ListProfilePhotosResponse {
+  repeated ProfilePhoto data = 1;
+}
+
+message UploadProfilePhotoRequest {
+  uint64 user_id = 1; // Authenticated user ID
+  bytes image_data = 2; // Image file data (PNG or JPEG, ≤2 MB)
+  string filename = 3; // Original filename
+  string content_type = 4; // MIME type (image/png, image/jpeg, etc.)
+}
+
+message GetProfilePhotoRequest {
+  uint64 profile_photo_id = 1; // Profile photo ID
+}
+
+message DeleteProfilePhotoRequest {
+  uint64 user_id = 1; // Authenticated user ID (for ownership check)
+  uint64 profile_photo_id = 2; // Profile photo ID to delete
+}
+
+message ProfilePhotoResponse {
+  uint64 id = 1;
+  string url = 2;
+}
+
+// ============== Settings Service Messages ==============
+
+message GetSettingsRequest {
+  uint64 user_id = 1;
+}
+
+message GetSettingsResponse {
+  SettingsData data = 1;
+}
+
+message SettingsData {
+  uint32 checkout_days_count = 1;
+  int32 automatic_logout = 2;
+  int32 available_reset_mobile_resets = 3;
+}
+
+message UpdateSettingsRequest {
+  uint64 user_id = 1;
+  // Checkout cadence update (both must be present if updating checkout)
+  uint32 checkout_days_count = 2; // 3-1000 (optional, but required if updating checkout)
+  int32 automatic_logout = 3; // 1-55 minutes (optional, but required if updating checkout)
+  // Profile exposure toggle (both must be present if updating profile exposure)
+  string setting = 4; // "status", "level", or "details" (optional)
+  bool status = 5; // boolean (optional, but required if setting is present)
+}
+
+message GetGeneralSettingsRequest {
+  uint64 user_id = 1;
+}
+
+message GetGeneralSettingsResponse {
+  NotificationSettingsData data = 1;
+}
+
+message NotificationSettingsData {
+  uint64 id = 11;
+  bool announcements_sms = 1;
+  bool announcements_email = 2;
+  bool reports_sms = 3;
+  bool reports_email = 4;
+  bool login_verification_sms = 5;
+  bool login_verification_email = 6;
+  bool transactions_sms = 7;
+  bool transactions_email = 8;
+  bool trades_sms = 9;
+  bool trades_email = 10;
+}
+
+message UpdateGeneralSettingsRequest {
+  uint64 user_id = 1;
+  uint64 setting_id = 2; // Settings ID for ownership check
+  NotificationSettingsData notifications = 3;
+}
+
+message UpdateGeneralSettingsResponse {
+  NotificationSettingsData data = 1;
+}
+
+message GetPrivacySettingsRequest {
+  uint64 user_id = 1;
+}
+
+message GetPrivacySettingsResponse {
+  map<string, int32> data = 1; // key -> 0|1 (0=private, 1=public)
+}
+
+message UpdatePrivacySettingsRequest {
+  uint64 user_id = 1;
+  string key = 2; // Privacy field key
+  int32 value = 3; // 0 or 1 (boolean or numeric representation)
+}
+
+// ============== UserEvents Service Messages ==============
+
+message ListUserEventsRequest {
+  uint64 user_id = 1;
+  int32 page = 2; // Page number (default: 1)
+}
+
+message ListUserEventsResponse {
+  repeated UserEventResource data = 1;
+  PaginationMeta pagination = 2;
+}
+
+message GetUserEventRequest {
+  uint64 user_id = 1;
+  uint64 event_id = 2;
+}
+
+message GetUserEventResponse {
+  UserEventResource data = 1;
+}
+
+message ReportUserEventRequest {
+  uint64 user_id = 1;
+  uint64 event_id = 2;
+  string suspecious_citizen = 3; // Optional: citizen code
+  string event_description = 4; // Required: max 500 characters
+}
+
+message SendReportResponseRequest {
+  uint64 user_id = 1;
+  uint64 event_id = 2;
+  string response = 3; // Required: max 300 characters
+}
+
+message CloseEventReportRequest {
+  uint64 user_id = 1;
+  uint64 event_id = 2;
+}
+
+message UserEventResource {
+  uint64 id = 1;
+  string event = 2;
+  string ip = 3;
+  string device = 4;
+  string status = 5; // "موفق" or "ناموفق" (Persian: successful or unsuccessful)
+  string date = 6; // Jalali format: Y/m/d
+  string time = 7; // H:m:s format
+  UserEventReportResource report = 8; // Only present in GetUserEvent response
+}
+
+message UserEventReportResource {
+  uint64 id = 1;
+  string suspecious_citizen = 2; // Optional
+  string event_description = 3;
+  int32 status = 4;
+  bool closed = 5;
+  string date = 6; // Jalali format: Y/m/d
+  string time = 7; // H:m:s format
+  repeated UserEventReportResponseResource responses = 8;
+}
+
+message UserEventReportResponseResource {
+  uint64 id = 1;
+  string responser_name = 2;
+  string response = 3;
+  string date = 4; // Jalali format: Y/m/d
+  string time = 5; // H:m:s format
+}
+
+message UserEventReportResponse {
+  UserEventReportResource data = 1;
+}
+
+message UserEventReportResponseResponse {
+  UserEventReportResponseResource data = 1;
+}
+
+// ============== Users API Messages ==============
+
+// ListUsersRequest - GET /api/users
+message ListUsersRequest {
+  string search = 1;      // Optional: partial match on name column
+  string order_by = 2;    // Optional: one of "score", "registered_at_asc", "registered_at_desc"
+  int32 page = 3;         // Optional: pagination cursor (default: 1)
+}
+
+// ListUsersResponse - paginated list of users
+message ListUsersResponse {
+  repeated UserListItem data = 1;
+  PaginationLinks links = 2;
+  PaginationMeta meta = 3;
+}
+
+// UserListItem - user summary for list endpoint
+message UserListItem {
+  uint64 id = 1;
+  string name = 2;              // Prefers KYC full name when available
+  string code = 3;
+  int32 score = 4;
+  UserLevelInfo levels = 5;     // Current and previous level info
+  string profile_photo = 6;     // Latest profile photo URL
+}
+
+message UserLevelInfo {
+  Level current = 1;            // Latest level (orderByDesc levels.id)
+  repeated Level previous = 2;  // All achieved levels from level_user pivot
+}
+
+// PaginationLinks - pagination links for simple pagination
+message PaginationLinks {
+  string first = 1;
+  string last = 2;
+  string prev = 3;
+  string next = 4;
+}
+
+// GetUserLevelsRequest - GET /api/users/{user}/levels
+message GetUserLevelsRequest {
+  uint64 user_id = 1;
+}
+
+// GetUserLevelsResponse - user level ladder data
+message GetUserLevelsResponse {
+  UserLevelData data = 1;
+}
+
+// UserLevelData - detailed level information
+message UserLevelData {
+  Level latest_level = 1;                        // Latest level, null if absent
+  repeated Level previous_levels = 2;            // Ordered ascending by score
+  double score_percentage_to_next_level = 3;     // Progress toward next level
+}
+
+// GetUserProfileRequest - GET /api/users/{user}/profile
+message GetUserProfileRequest {
+  uint64 user_id = 1;
+  uint64 viewer_user_id = 2;     // Optional: authenticated user viewing the profile
+}
+
+// GetUserProfileResponse - user profile with privacy filtering
+message GetUserProfileResponse {
+  UserProfileData data = 1;
+}
+
+// UserProfileData - user profile information (privacy-filtered)
+message UserProfileData {
+  uint64 id = 1;
+  string name = 2;                    // May be null if privacy disallows
+  string code = 3;
+  string registered_at = 4;           // Jalali format Y/m/d, may be null
+  repeated string profile_images = 5;  // Array of URLs, may be empty
+  int32 followers_count = 6;          // May be null if privacy disallows
+  int32 following_count = 7;          // May be null if privacy disallows
+}
+
+// GetUserFeaturesCountRequest - GET /api/users/{user}/features/count
+message GetUserFeaturesCountRequest {
+  uint64 user_id = 1;
+}
+
+// GetUserFeaturesCountResponse - feature counts by category
+message GetUserFeaturesCountResponse {
+  UserFeaturesCountData data = 1;
+}
+
+// UserFeaturesCountData - categorized feature counts
+message UserFeaturesCountData {
+  int32 maskoni_features_count = 1;      // karbari = 'm'
+  int32 tejari_features_count = 2;       // karbari = 't'
+  int32 amoozeshi_features_count = 3;    // karbari = 'a'
+}
+
+// Wallet Connection Service - Web3 wallet link and account security bypass
+service WalletConnectionService {
+  rpc GetLinkNonce(GetWalletLinkNonceRequest) returns (GetWalletNonceResponse);
+  rpc LinkWallet(LinkWalletRequest) returns (LinkWalletResponse);
+  rpc GetSecurityNonce(GetWalletSecurityNonceRequest) returns (GetWalletNonceResponse);
+  rpc VerifySecuritySignature(VerifyWalletSecuritySignatureRequest) returns (VerifyWalletSecuritySignatureResponse);
+  rpc CheckRegistered(CheckWalletRegisteredRequest) returns (CheckWalletRegisteredResponse);
+}
+
+message GetWalletLinkNonceRequest {
+  uint64 user_id = 1;
+  string address = 2;
+}
+
+message GetWalletSecurityNonceRequest {
+  uint64 user_id = 1;
+  string address = 2;
+}
+
+message GetWalletNonceResponse {
+  string nonce = 1;
+}
+
+message LinkWalletRequest {
+  uint64 user_id = 1;
+  string address = 2;
+  string signature = 3;
+  string ip = 4;
+}
+
+message LinkWalletResponse {
+  string message = 1;
+  string wallet_address = 2;
+}
+
+message VerifyWalletSecuritySignatureRequest {
+  uint64 user_id = 1;
+  string address = 2;
+  string signature = 3;
+  int32 duration = 4;
+  string ip = 5;
+  string user_agent = 6;
+}
+
+message VerifyWalletSecuritySignatureResponse {
+  string message = 1;
+  int64 until = 2;
+}
+
+// CheckRegistered - POST /api/wallets/registered
+message CheckWalletRegisteredRequest {
+  string wallet_address = 1;
+}
+
+message CheckWalletRegisteredResponse {
+  bool already_registered = 1;
+  optional string user_code = 2;
+}
+
+// ============== Search Service ==============
+// Search Service - handles search endpoints (no authentication required)
+service SearchService {
+  rpc SearchUsers(SearchUsersRequest) returns (SearchUsersResponse);
+  rpc SearchIsicCodes(SearchIsicCodesRequest) returns (SearchIsicCodesResponse);
+}
+
+// SearchUsersRequest - POST /api/search/users
+message SearchUsersRequest {
+  string search_term = 1;
+}
+
+// SearchUsersResponse - user search results
+message SearchUsersResponse {
+  repeated SearchUserResult data = 1;
+}
+
+// SearchUserResult - individual user search result
+message SearchUserResult {
+  uint64 id = 1;
+  string code = 2;              // Uppercased
+  string name = 3;              // Uses KYC data when verified, otherwise user.name
+  int32 followers = 4;          // Count of followers
+  string level = 5;             // Latest level name (nullable)
+  string photo = 6;             // Latest profile photo URL (nullable)
+  bool is_following = 7;        // Whether the authenticated searcher follows this user
+}
+
+// SearchIsicCodesRequest - POST /api/search/isic-codes
+message SearchIsicCodesRequest {
+  string search_term = 1;
+}
+
+// SearchIsicCodesResponse - ISIC code search results
+message SearchIsicCodesResponse {
+  repeated IsicCodeResult data = 1;
+}
+
+// IsicCodeResult - individual ISIC code result
+message IsicCodeResult {
+  uint64 id = 1;
+  string name = 2;
+  uint64 code = 3;                      // bigint in database
+}

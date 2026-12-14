@@ -1,0 +1,330 @@
+{
+  "schema_version": "1.0.0",
+  "total_proto_files": 23,
+  "detected_duplicate_service_names": {
+    "AuthService": [
+      {
+        "repo": "core-microservices",
+        "path": "proto/core/auth.proto",
+        "rpcs": [
+          "Register",
+          "Redirect",
+          "Callback",
+          "GetMe",
+          "Logout",
+          "ValidateToken",
+          "RequestAccountSecurity",
+          "VerifyAccountSecurity",
+          "CheckAccountSecurity",
+          "SendMobileChangeCode",
+          "VerifyMobileChange",
+          "GetUser",
+          "UpdateProfile",
+          "ListUsers",
+          "GetUserLevels",
+          "GetUserProfile",
+          "GetUserWallet",
+          "GetUserLevel",
+          "GetProfileLimitations",
+          "GetUserFeaturesCount",
+          "CreateProfileLimitation",
+          "UpdateProfileLimitation",
+          "DeleteProfileLimitation",
+          "GetKYC",
+          "UpdateKYC",
+          "ListBankAccounts",
+          "CreateBankAccount",
+          "GetBankAccount",
+          "UpdateBankAccount",
+          "DeleteBankAccount",
+          "GetCitizenProfile",
+          "GetCitizenReferrals",
+          "GetCitizenReferralChart",
+          "GetCitizenUserInfo",
+          "GetCitizenLevel",
+          "GetPersonalInfo",
+          "UpdatePersonalInfo",
+          "ListProfilePhotos",
+          "UploadProfilePhoto",
+          "GetProfilePhoto",
+          "DeleteProfilePhoto",
+          "GetSettings",
+          "UpdateSettings",
+          "GetGeneralSettings",
+          "UpdateGeneralSettings",
+          "GetPrivacySettings",
+          "UpdatePrivacySettings",
+          "ListUserEvents",
+          "GetUserEvent",
+          "ReportUserEvent",
+          "SendReportResponse",
+          "CloseEventReport",
+          "GetLinkNonce",
+          "LinkWallet",
+          "GetSecurityNonce",
+          "VerifySecuritySignature",
+          "CheckRegistered",
+          "SearchUsers",
+          "SearchIsicCodes"
+        ]
+      },
+      {
+        "repo": "world-3d-server",
+        "path": "proto/world3d/protos/auth/auth.proto",
+        "rpcs": [
+          "Register",
+          "Login",
+          "LoginWithMicroservice",
+          "Refresh",
+          "GetUserData",
+          "GetMicroserviceUserData",
+          "Logout",
+          "LogoutAllDevices"
+        ]
+      }
+    ]
+  },
+  "resolution": "Preserved namespace-isolated domain protos under proto/core and proto/world3d while establishing metarang.canonical.v1 (common.proto & auth_bridge.proto) as the single cross-repo contract target.",
+  "files": [
+    {
+      "source_repo": "core-microservices",
+      "canonical_path": "proto/core/auth.proto",
+      "package": "auth",
+      "services": [
+        "AuthService",
+        "UserService",
+        "ProfileLimitationService",
+        "KYCService",
+        "CitizenService",
+        "PersonalInfoService",
+        "ProfilePhotoService",
+        "SettingsService",
+        "UserEventsService",
+        "WalletConnectionService",
+        "SearchService"
+      ],
+      "rpc_count": 59,
+      "message_count": 132
+    },
+    {
+      "source_repo": "core-microservices",
+      "canonical_path": "proto/core/calendar.proto",
+      "package": "calendar",
+      "services": [
+        "CalendarService"
+      ],
+      "rpc_count": 5,
+      "message_count": 11
+    },
+    {
+      "source_repo": "core-microservices",
+      "canonical_path": "proto/core/commercial.proto",
+      "package": "commercial",
+      "services": [
+        "WalletService",
+        "TransactionService",
+        "ReferralService",
+        "UserVariableService",
+        "WalletHistoryService"
+      ],
+      "rpc_count": 14,
+      "message_count": 29
+    },
+    {
+      "source_repo": "core-microservices",
+      "canonical_path": "proto/core/commercial_rates.proto",
+      "package": "commercial",
+      "services": [
+        "AssetRateService"
+      ],
+      "rpc_count": 1,
+      "message_count": 2
+    },
+    {
+      "source_repo": "core-microservices",
+      "canonical_path": "proto/core/common.proto",
+      "package": "common",
+      "services": [],
+      "rpc_count": 0,
+      "message_count": 8
+    },
+    {
+      "source_repo": "core-microservices",
+      "canonical_path": "proto/core/dynasty.proto",
+      "package": "dynasty",
+      "services": [
+        "DynastyService",
+        "JoinRequestService",
+        "FamilyService",
+        "DynastyPrizeService"
+      ],
+      "rpc_count": 19,
+      "message_count": 38
+    },
+    {
+      "source_repo": "core-microservices",
+      "canonical_path": "proto/core/features.proto",
+      "package": "features",
+      "services": [
+        "FeatureService",
+        "FeatureMarketplaceService",
+        "FeatureProfitService",
+        "BuildingService",
+        "MapsService",
+        "CitizenFeaturesService",
+        "CitizenBuildingsService",
+        "IsicCodeService"
+      ],
+      "rpc_count": 52,
+      "message_count": 126
+    },
+    {
+      "source_repo": "core-microservices",
+      "canonical_path": "proto/core/financial.proto",
+      "package": "financial",
+      "services": [
+        "OrderService",
+        "StoreService"
+      ],
+      "rpc_count": 3,
+      "message_count": 10
+    },
+    {
+      "source_repo": "core-microservices",
+      "canonical_path": "proto/core/levels.proto",
+      "package": "levels",
+      "services": [
+        "LevelService",
+        "ActivityService"
+      ],
+      "rpc_count": 16,
+      "message_count": 41
+    },
+    {
+      "source_repo": "core-microservices",
+      "canonical_path": "proto/core/notifications.proto",
+      "package": "notifications",
+      "services": [
+        "NotificationService",
+        "SMSService",
+        "EmailService"
+      ],
+      "rpc_count": 8,
+      "message_count": 13
+    },
+    {
+      "source_repo": "core-microservices",
+      "canonical_path": "proto/core/social.proto",
+      "package": "social",
+      "services": [
+        "FollowService",
+        "ChallengeService"
+      ],
+      "rpc_count": 9,
+      "message_count": 21
+    },
+    {
+      "source_repo": "core-microservices",
+      "canonical_path": "proto/core/storage.proto",
+      "package": "storage",
+      "services": [
+        "FileStorageService",
+        "ImageService"
+      ],
+      "rpc_count": 8,
+      "message_count": 16
+    },
+    {
+      "source_repo": "core-microservices",
+      "canonical_path": "proto/core/support.proto",
+      "package": "support",
+      "services": [
+        "TicketService",
+        "ReportService",
+        "UserEventReportService",
+        "NoteService"
+      ],
+      "rpc_count": 20,
+      "message_count": 33
+    },
+    {
+      "source_repo": "core-microservices",
+      "canonical_path": "proto/core/training.proto",
+      "package": "training",
+      "services": [
+        "VideoService",
+        "CategoryService",
+        "CommentService",
+        "ReplyService"
+      ],
+      "rpc_count": 21,
+      "message_count": 33
+    },
+    {
+      "source_repo": "world-3d-server",
+      "canonical_path": "proto/world3d/protos/auth/auth.proto",
+      "package": "metaverse.v1",
+      "services": [
+        "AuthService"
+      ],
+      "rpc_count": 8,
+      "message_count": 14
+    },
+    {
+      "source_repo": "world-3d-server",
+      "canonical_path": "proto/world3d/protos/common/common.proto",
+      "package": "metaverse.v1",
+      "services": [],
+      "rpc_count": 0,
+      "message_count": 2
+    },
+    {
+      "source_repo": "world-3d-server",
+      "canonical_path": "proto/world3d/protos/common/user.proto",
+      "package": "metaverse.v1",
+      "services": [],
+      "rpc_count": 0,
+      "message_count": 1
+    },
+    {
+      "source_repo": "world-3d-server",
+      "canonical_path": "proto/world3d/protos/health.proto",
+      "package": "metaverse.v1",
+      "services": [
+        "HealthService"
+      ],
+      "rpc_count": 1,
+      "message_count": 1
+    },
+    {
+      "source_repo": "world-3d-server",
+      "canonical_path": "proto/world3d/protos/realtime/realtime.proto",
+      "package": "metaverse.realtime",
+      "services": [
+        "RealtimeService"
+      ],
+      "rpc_count": 1,
+      "message_count": 1
+    },
+    {
+      "source_repo": "world-3d-server",
+      "canonical_path": "proto/world3d/protos/realtime/realtime_stream.proto",
+      "package": "metaverse.v1.realtime",
+      "services": [
+        "RealtimeStreamService"
+      ],
+      "rpc_count": 1,
+      "message_count": 1
+    },
+    {
+      "source_repo": "world-3d-server",
+      "canonical_path": "proto/world3d/src/voice/npc/voiceNpcPublisher.proto",
+      "package": "metaverse.voice.npc.v1",
+      "services": [
+        "VoiceNpcPublisher"
+      ],
+      "rpc_count": 4,
+      "message_count": 8
+    }
+  ]
+}

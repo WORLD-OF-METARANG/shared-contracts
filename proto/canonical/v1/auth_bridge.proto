@@ -1,0 +1,35 @@
+syntax = "proto3";
+
+package metarang.canonical.v1;
+
+import "proto/canonical/v1/common.proto";
+
+option go_package = "github.com/WORLD-OF-METARANG/shared-contracts/proto/canonical/v1;canonicalv1";
+
+// Unified Auth Contract bridging sso-core (Time Tunnel), core-microservices, and world-3d-server
+service CanonicalAuthBridgeService {
+  rpc VerifyAccessToken(VerifyAccessTokenRequest) returns (VerifyAccessTokenResponse);
+  rpc IntrospectCitizenSession(IntrospectCitizenSessionRequest) returns (IntrospectCitizenSessionResponse);
+}
+
+message VerifyAccessTokenRequest {
+  string access_token = 1;
+  string required_scope = 2;
+}
+
+message VerifyAccessTokenResponse {
+  bool valid = 1;
+  CitizenIdentityRef citizen = 2;
+  int64 expires_at_unix = 3;
+  repeated string scopes = 4;
+}
+
+message IntrospectCitizenSessionRequest {
+  string session_id = 1;
+}
+
+message IntrospectCitizenSessionResponse {
+  bool active = 1;
+  CitizenIdentityRef citizen = 2;
+  StandardStatus status = 3;
+}

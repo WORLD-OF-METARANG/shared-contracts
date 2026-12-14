@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MetaRang Normalized ABI Envelope v1.0.0",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "contractName",
+    "network",
+    "chainId",
+    "abi"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string"
+    },
+    "contractName": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Za-z0-9]+$"
+    },
+    "network": {
+      "type": "string"
+    },
+    "chainId": {
+      "type": "integer"
+    },
+    "abi": {
+      "type": "array"
+    }
+  }
+}

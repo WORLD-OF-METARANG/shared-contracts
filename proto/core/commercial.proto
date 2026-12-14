@@ -1,0 +1,269 @@
+syntax = "proto3";
+
+package commercial;
+
+option go_package = "metarang/shared/pb/commercial";
+
+import "google/protobuf/timestamp.proto";
+import "google/protobuf/empty.proto";
+
+// Wallet Service - handles wallet operations
+service WalletService {
+  rpc GetWallet(GetWalletRequest) returns (WalletResponse);
+  rpc CreateWallet(CreateWalletRequest) returns (WalletResponse);
+  rpc DeductBalance(DeductBalanceRequest) returns (DeductBalanceResponse);
+  rpc AddBalance(AddBalanceRequest) returns (AddBalanceResponse);
+  rpc SettleFeaturePurchase(SettleFeaturePurchaseRequest) returns (google.protobuf.Empty);
+  rpc LockBalance(LockBalanceRequest) returns (google.protobuf.Empty);
+  rpc UnlockBalance(UnlockBalanceRequest) returns (google.protobuf.Empty);
+}
+
+// Transaction Service - handles transaction history
+service TransactionService {
+  rpc ListTransactions(ListTransactionsRequest) returns (ListTransactionsResponse);
+  rpc GetLatestTransaction(GetLatestTransactionRequest) returns (LatestTransactionResponse);
+  rpc CreateTransaction(CreateTransactionRequest) returns (Transaction);
+}
+
+// Referral Service - processes referral commissions after successful payments
+service ReferralService {
+  rpc ProcessReferral(ProcessReferralRequest) returns (google.protobuf.Empty);
+}
+
+// UserVariable Service - handles per-user commercial variables
+service UserVariableService {
+  rpc CreateUserVariables(CreateUserVariablesRequest) returns (google.protobuf.Empty);
+}
+
+// ============== Messages ==============
+
+message Wallet {
+  uint64 id = 1;
+  uint64 user_id = 2;
+  double psc = 3;
+  double irr = 4;
+  double red = 5;
+  double blue = 6;
+  double yellow = 7;
+  double satisfaction = 8;
+  double effect = 9;
+  google.protobuf.Timestamp created_at = 10;
+  google.protobuf.Timestamp updated_at = 11;
+}
+
+message Transaction {
+  string id = 1;  // VARCHAR UUID (TR-xxxxx)
+  uint64 user_id = 2;
+  string asset = 3;
+  double amount = 4;
+  string action = 5;  // deposit, withdraw
+  int32 status = 6;
+  int64 token = 7;
+  int64 ref_id = 8;
+  string payable_type = 9;
+  uint64 payable_id = 10;
+  google.protobuf.Timestamp created_at = 11;
+  google.protobuf.Timestamp updated_at = 12;
+}
+
+message Order {
+  uint64 id = 1;
+  uint64 user_id = 2;
+  string asset = 3;
+  double amount = 4;
+  int32 status = 5;
+  google.protobuf.Timestamp created_at = 6;
+}
+
+message Payment {
+  uint64 id = 1;
+  uint64 user_id = 2;
+  int64 ref_id = 3;
+  string card_pan = 4;
+  string gateway = 5;
+  double amount = 6;
+  string product = 7;
+  google.protobuf.Timestamp created_at = 8;
+}
+
+// ============== Request/Response Messages ==============
+
+message GetWalletRequest {
+  uint64 user_id = 1;
+}
+
+message CreateWalletRequest {
+  uint64 user_id = 1;
+}
+
+message CreateUserVariablesRequest {
+  uint64 user_id = 1;
+}
+
+message WalletResponse {
+  string psc = 1;
+  string irr = 2;
+  string red = 3;
+  string blue = 4;
+  string yellow = 5;
+  string satisfaction = 6;
+  double effect = 7;
+}
+
+message DeductBalanceRequest {
+  uint64 user_id = 1;
+  string asset = 2;  // psc, irr, red, blue, yellow
+  double amount = 3;
+  string idempotency_key = 4; // optional; required for retry-safe callers
+}
+
+message DeductBalanceResponse {
+  bool success = 1;
+  string message = 2;
+  WalletResponse wallet = 3;
+}
+
+message AddBalanceRequest {
+  uint64 user_id = 1;
+  string asset = 2;
+  double amount = 3;
+  string idempotency_key = 4; // optional; required for retry-safe callers
+}
+
+message AddBalanceResponse {
+  bool success = 1;
+  string message = 2;
+  WalletResponse wallet = 3;
+}
+
+message SettleFeaturePurchaseRequest {
+  string idempotency_key = 1;
+  uint64 buyer_id = 2;
+  uint64 seller_id = 3;
+  double buyer_psc = 4;
+  double buyer_irr = 5;
+  double seller_psc = 6;
+  double seller_irr = 7;
+}
+
+message LockBalanceRequest {
+  uint64 user_id = 1;
+  string asset = 2;
+  double amount = 3;
+  string reason = 4;
+}
+
+message UnlockBalanceRequest {
+  uint64 user_id = 1;
+  string asset = 2;
+  double amount = 3;
+}
+
+message ListTransactionsRequest {
+  uint64 user_id = 1;
+  int32 page = 2;
+  int32 per_page = 3;
+  string search = 4;
+  string start_date_time = 5;
+  string end_date_time = 6;
+  repeated int32 status = 7;
+  string action = 8;
+  string asset = 9;
+  string type = 10;
+}
+
+message ListTransactionsResponse {
+  repeated TransactionResource transactions = 1;
+  int32 current_page = 2;
+  bool has_more_pages = 3;
+}
+
+message TransactionResource {
+  string id = 1;
+  string type = 2;
+  string asset = 3;
+  double amount = 4;
+  string action = 5;
+  int32 status = 6;
+  string date = 7;  // Jalali format Y/m/d
+  string time = 8;  // Jalali format H:m:s
+}
+
+message GetLatestTransactionRequest {
+  uint64 user_id = 1;
+}
+
+message LatestTransactionResponse {
+  Transaction latest_transaction = 1;
+  Payment latest_payment = 2;
+  Order latest_order = 3;
+}
+
+message CreateTransactionRequest {
+  uint64 user_id = 1;
+  string asset = 2;
+  double amount = 3;
+  string action = 4;
+  int32 status = 5;
+  string payable_type = 6;
+  uint64 payable_id = 7;
+}
+
+message ProcessReferralRequest {
+  uint64 buyer_user_id = 1;
+  uint64 order_id = 2;
+  string asset = 3;
+  double amount = 4;
+}
+
+// WalletHistoryService — public citizen wallet income/spending history.
+// Auth is skipped; privacy is applied by the gateway via allowed_assets,
+// and the service still returns privacy_restricted stubs for requested hidden assets.
+service WalletHistoryService {
+  rpc GetWalletHistorySummary(GetWalletHistorySummaryRequest) returns (GetWalletHistorySummaryResponse);
+  rpc GetWalletHistoryChart(GetWalletHistoryChartRequest) returns (GetWalletHistoryChartResponse);
+}
+
+message GetWalletHistorySummaryRequest {
+  uint64 user_id = 1;
+  string period = 2;
+  repeated string assets = 3; // optional filter; empty = all assets
+  map<string, int32> privacy = 4; // privacy settings from auth
+}
+
+message WalletAssetCard {
+  string asset = 1;
+  double current_balance = 2;
+  double period_income = 3;
+  double period_spending = 4;
+  double growth_percent = 5;
+  string direction = 6; // "up" | "down"
+  bool privacy_restricted = 7;
+}
+
+message GetWalletHistorySummaryResponse {
+  repeated WalletAssetCard data = 1;
+  string period = 2;
+}
+
+message GetWalletHistoryChartRequest {
+  uint64 user_id = 1;
+  string period = 2;
+  repeated string assets = 3; // optional filter; empty = all assets
+  map<string, int32> privacy = 4;
+}
+
+message WalletChartPoint {
+  string label = 1;
+  double amount = 2;
+}
+
+message WalletAssetChartSeries {
+  repeated WalletChartPoint income = 1;
+  repeated WalletChartPoint spending = 2;
+}
+
+message GetWalletHistoryChartResponse {
+  map<string, WalletAssetChartSeries> data = 1;
+  string period = 2;
+}

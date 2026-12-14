@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0.0",
+  "contractName": "CitizenLevelsPele",
+  "legacySourceFile": "blockchain-abi/Pele.jason.txt",
+  "network": "arbitrum-one",
+  "chainId": 42161,
+  "functionCount": 1,
+  "eventCount": 0,
+  "abi": [
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "to",
+          "type": "address"
+        },
+        {
+          "internalType": "uint8",
+          "name": "level",
+          "type": "uint8"
+        }
+      ],
+      "name": "mintLevelKey",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    }
+  ]
+}
