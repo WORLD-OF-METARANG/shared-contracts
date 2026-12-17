@@ -1,83 +1,109 @@
 {
-  "version": "1.0.0",
+  "schema_version": "1.1.0",
+  "version": "1.1.0",
+  "network": "arbitrum-one",
+  "chainId": 42161,
   "total_contracts": 11,
+  "bundle_sha256": "cf221a919611fdd4d2733cbad59b95d46368a9d4b2a783ab40ef207900be8e66",
   "contracts": [
     {
       "contractName": "BatchUserStorage",
       "file": "abis/BatchUserStorage.abi.json",
       "legacySourceFile": "blockchain-abi/BatchUserStorage.abi",
+      "sha256": "95a73c6a65b3f14581bdd9854eb952e57f2153d0d0ba2ca7ecd585d91fb2e960",
       "functionCount": 7,
-      "eventCount": 3
-    },
-    {
-      "contractName": "LevelAssets1155",
-      "file": "abis/LevelAssets1155.abi.json",
-      "legacySourceFile": "blockchain-abi/LevelAssets1155.abi",
-      "functionCount": 23,
-      "eventCount": 9
-    },
-    {
-      "contractName": "LevelKeyNFT",
-      "file": "abis/LevelKeyNFT.abi.json",
-      "legacySourceFile": "blockchain-abi/LevelKeyNFT.abi",
-      "functionCount": 24,
-      "eventCount": 7
-    },
-    {
-      "contractName": "LevelRewardNFT",
-      "file": "abis/LevelRewardNFT.abi.json",
-      "legacySourceFile": "blockchain-abi/LevelRewardNFT.abi",
-      "functionCount": 24,
-      "eventCount": 7
-    },
-    {
-      "contractName": "LevelRewardNFTLegacy",
-      "file": "abis/LevelRewardNFTLegacy.abi.json",
-      "legacySourceFile": "blockchain-abi/LevelRewardNFT_ABI.json.txt",
-      "functionCount": 22,
-      "eventCount": 6
-    },
-    {
-      "contractName": "UniswapV3Liquidity",
-      "file": "abis/UniswapV3Liquidity.abi.json",
-      "legacySourceFile": "blockchain-abi/LqABI.json.txt",
-      "functionCount": 2,
-      "eventCount": 0
-    },
-    {
-      "contractName": "PSCToken",
-      "file": "abis/PSCToken.abi.json",
-      "legacySourceFile": "blockchain-abi/PSC_ABI.json.txt",
-      "functionCount": 11,
-      "eventCount": 2
-    },
-    {
-      "contractName": "CitizenLevelsPele",
-      "file": "abis/CitizenLevelsPele.abi.json",
-      "legacySourceFile": "blockchain-abi/Pele.jason.txt",
-      "functionCount": 1,
-      "eventCount": 0
-    },
-    {
-      "contractName": "UserStorage",
-      "file": "abis/UserStorage.abi.json",
-      "legacySourceFile": "blockchain-abi/UserStorage.abi",
-      "functionCount": 8,
-      "eventCount": 4
-    },
-    {
-      "contractName": "WhitelistWithLevelsAdvanced",
-      "file": "abis/WhitelistWithLevelsAdvanced.abi.json",
-      "legacySourceFile": "blockchain-abi/WhitelistWithLevelsAdvanced.abi",
-      "functionCount": 13,
-      "eventCount": 4
+      "eventCount": 3,
+      "errorCount": 5
     },
     {
       "contractName": "CitizenLevelCore",
       "file": "abis/CitizenLevelCore.abi.json",
       "legacySourceFile": "blockchain-abi/levelABI.json.txt",
+      "sha256": "f8a5eebfad8b341232137fe74bb3de49e168ec5216f87429fa11d779eb6f51ae",
       "functionCount": 1,
-      "eventCount": 0
+      "eventCount": 0,
+      "errorCount": 0
+    },
+    {
+      "contractName": "CitizenLevelsPele",
+      "file": "abis/CitizenLevelsPele.abi.json",
+      "legacySourceFile": "blockchain-abi/Pele.jason.txt",
+      "sha256": "67af8d1e21d85fdaf7d58f89db5580c31a5d0c6237d04f0d71fe24bbee168af0",
+      "functionCount": 1,
+      "eventCount": 0,
+      "errorCount": 0
+    },
+    {
+      "contractName": "LevelAssets1155",
+      "file": "abis/LevelAssets1155.abi.json",
+      "legacySourceFile": "blockchain-abi/LevelAssets1155.abi",
+      "sha256": "b4bf57881ae0d149a4c7bdf76d997b012bb08c6c337747803cb609bb5a9d6110",
+      "functionCount": 23,
+      "eventCount": 9,
+      "errorCount": 15
+    },
+    {
+      "contractName": "LevelKeyNFT",
+      "file": "abis/LevelKeyNFT.abi.json",
+      "legacySourceFile": "blockchain-abi/LevelKeyNFT.abi",
+      "sha256": "693388a791f77e09616b209c04afe2504f142bac3b046f642f03be8ad13f7b85",
+      "functionCount": 24,
+      "eventCount": 7,
+      "errorCount": 14
+    },
+    {
+      "contractName": "LevelRewardNFT",
+      "file": "abis/LevelRewardNFT.abi.json",
+      "legacySourceFile": "blockchain-abi/LevelRewardNFT.abi",
+      "sha256": "59d1254b7085dd8341dd13ca95092e6e63eba88d1396118b16c98af569161b1b",
+      "functionCount": 24,
+      "eventCount": 7,
+      "errorCount": 13
+    },
+    {
+      "contractName": "LevelRewardNFTLegacy",
+      "file": "abis/LevelRewardNFTLegacy.abi.json",
+      "legacySourceFile": "blockchain-abi/LevelRewardNFT_ABI.json.txt",
+      "sha256": "828227686c996d5894ce9573ca66e304f0cfc3412e64bff7e6c539f0dc4431aa",
+      "functionCount": 22,
+      "eventCount": 6,
+      "errorCount": 12
+    },
+    {
+      "contractName": "PSCToken",
+      "file": "abis/PSCToken.abi.json",
+      "legacySourceFile": "blockchain-abi/PSC_ABI.json.txt",
+      "sha256": "f528788c535e5d187d905f0c70b996c9755c8b5980c28ae3c6fe1b15c80c5e8d",
+      "functionCount": 11,
+      "eventCount": 2,
+      "errorCount": 3
+    },
+    {
+      "contractName": "UniswapV3Liquidity",
+      "file": "abis/UniswapV3Liquidity.abi.json",
+      "legacySourceFile": "blockchain-abi/LqABI.json.txt",
+      "sha256": "14636cf512b2a070e2931430ff0877bd7e64b4715e8442501b7dcebe78842cbe",
+      "functionCount": 2,
+      "eventCount": 0,
+      "errorCount": 0
+    },
+    {
+      "contractName": "UserStorage",
+      "file": "abis/UserStorage.abi.json",
+      "legacySourceFile": "blockchain-abi/UserStorage.abi",
+      "sha256": "74d04ad228b4efcce146734f6898fc7345a5d9e330bd6a94e12c3df970874c5c",
+      "functionCount": 8,
+      "eventCount": 4,
+      "errorCount": 5
+    },
+    {
+      "contractName": "WhitelistWithLevelsAdvanced",
+      "file": "abis/WhitelistWithLevelsAdvanced.abi.json",
+      "legacySourceFile": "blockchain-abi/WhitelistWithLevelsAdvanced.abi",
+      "sha256": "a2a6caee7253795209cf6578b967aec0ca5ac45b2910df9d8c68149ace6902c4",
+      "functionCount": 13,
+      "eventCount": 4,
+      "errorCount": 8
     }
   ]
 }

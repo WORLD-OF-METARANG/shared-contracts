@@ -1,0 +1,93 @@
+{
+  "schema_version": "1.1.0",
+  "default_locale": "fa",
+  "total_locales": 7,
+  "key_count_per_locale": 1819,
+  "bundle_sha256": "dce100d2e74e3609a89bb7e4de4b044de8bc044cde9c78950c698ea9f91b06f9",
+  "locales": [
+    {
+      "code": "fa",
+      "bcp47": "fa-IR",
+      "nameEn": "Persian",
+      "nameNative": "فارسی",
+      "dir": "rtl",
+      "isDefault": true,
+      "flag": "flags/ir.svg",
+      "file": "lang/fa.json",
+      "keyCount": 1819,
+      "sha256": "5a15534b574d107817e48adf4497d05f0c5dd407d141e84349d415df3c141738"
+    },
+    {
+      "code": "en",
+      "bcp47": "en-US",
+      "nameEn": "English",
+      "nameNative": "English",
+      "dir": "ltr",
+      "isDefault": false,
+      "flag": "flags/gb.svg",
+      "file": "lang/en.json",
+      "keyCount": 1819,
+      "sha256": "5870d8bd04d149865d73f830be0c26aa65519da1fd9b97cd2156b2b4d1d53e5d"
+    },
+    {
+      "code": "ar",
+      "bcp47": "ar-SA",
+      "nameEn": "Arabic",
+      "nameNative": "العربية",
+      "dir": "rtl",
+      "isDefault": false,
+      "flag": "flags/arab.svg",
+      "file": "lang/ar.json",
+      "keyCount": 1819,
+      "sha256": "90cc31a3238e6d0d4b8f1c16c45a7c793198a1280898328826bb274f02b2baa3"
+    },
+    {
+      "code": "ru",
+      "bcp47": "ru-RU",
+      "nameEn": "Russian",
+      "nameNative": "Русский",
+      "dir": "ltr",
+      "isDefault": false,
+      "flag": "flags/ru.svg",
+      "file": "lang/ru.json",
+      "keyCount": 1819,
+      "sha256": "d0d1aac5c2af076f0840e20481d711ef4a541f6aad3c996384633d9750f44825"
+    },
+    {
+      "code": "zh",
+      "bcp47": "zh-CN",
+      "nameEn": "Chinese (Simplified)",
+      "nameNative": "简体中文",
+      "dir": "ltr",
+      "isDefault": false,
+      "flag": "flags/cn.svg",
+      "file": "lang/zh.json",
+      "keyCount": 1819,
+      "sha256": "fd921d439c6de4c0dea06dfdb2e2aa59a7a29fe0d4f0a63c768c9dc2a7451ac9"
+    },
+    {
+      "code": "tr",
+      "bcp47": "tr-TR",
+      "nameEn": "Turkish",
+      "nameNative": "Türkçe",
+      "dir": "ltr",
+      "isDefault": false,
+      "flag": "flags/tr.svg",
+      "file": "lang/tr.json",
+      "keyCount": 1819,
+      "sha256": "4a4492edc69cf019d40c0e7a8d887bd0b2c20f51cef3a64a71ed2b161e44e3bf"
+    },
+    {
+      "code": "ja",
+      "bcp47": "ja-JP",
+      "nameEn": "Japanese",
+      "nameNative": "日本語",
+      "dir": "ltr",
+      "isDefault": false,
+      "flag": "flags/jp.svg",
+      "file": "lang/ja.json",
+      "keyCount": 1819,
+      "sha256": "bcb605a2612fc8d018be11d5aea7dac347098470c87614af527e2f91ff17a585"
+    }
+  ]
+}
