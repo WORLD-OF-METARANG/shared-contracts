@@ -1,18 +1,18 @@
-import io
-import runpy
+import sys
 import unittest
-from contextlib import redirect_stdout
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT / "scripts") not in sys.path:
+    sys.path.insert(0, str(ROOT / "scripts"))
+
+import validate_contracts  # noqa: E402
 
 
 class TestSharedContractsGate(unittest.TestCase):
     def test_validate_contracts_passes(self):
-        buf = io.StringIO()
-        with redirect_stdout(buf):
-            runpy.run_path(str(ROOT / "scripts" / "validate_contracts.py"), run_name="__main__")
-        self.assertIn("[CONTRACT-GATE-PASS]", buf.getvalue())
+        self.assertEqual(validate_contracts.validate_all(), [])
+        self.assertEqual(validate_contracts.main(), 0)
 
 
 if __name__ == "__main__":
