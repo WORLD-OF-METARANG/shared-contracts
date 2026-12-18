@@ -55,5 +55,7 @@
       "stateMutability": "view",
       "type": "function"
     }
-  ]
+  ],
+  "sha256": "14636cf512b2a070e2931430ff0877bd7e64b4715e8442501b7dcebe78842cbe",
+  "errorCount": 0
 }

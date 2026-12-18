@@ -674,5 +674,7 @@
       "stateMutability": "nonpayable",
       "type": "function"
     }
-  ]
+  ],
+  "sha256": "828227686c996d5894ce9573ca66e304f0cfc3412e64bff7e6c539f0dc4431aa",
+  "errorCount": 12
 }

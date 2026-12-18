@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "WORLD-OF-METARANG Canonical 7-Language Manifest Schema",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "default_locale",
+    "total_locales",
+    "key_count_per_locale",
+    "bundle_sha256",
+    "locales"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string"
+    },
+    "default_locale": {
+      "const": "fa"
+    },
+    "total_locales": {
+      "const": 7
+    },
+    "key_count_per_locale": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "bundle_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "locales": {
+      "type": "array",
+      "minItems": 7,
+      "maxItems": 7
+    }
+  }
+}
