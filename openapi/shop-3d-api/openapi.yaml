@@ -19,7 +19,8 @@ components:
       description: First-party Laravel Sanctum session cookie.
     basicAuth:
       type: http
-      scheme: basic
+      scheme: bearer
+      bearerFormat: JWT
       description: One-time Basic authentication for asset proxy endpoints.
   parameters:
     id:
