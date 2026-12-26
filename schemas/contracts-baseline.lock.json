@@ -277,81 +277,85 @@
     ]
   },
   "protos": {
+    "proto/canonical/v1/auth_bridge.proto": [
+      "CanonicalAuthBridgeService"
+    ],
+    "proto/canonical/v1/common.proto": [],
     "proto/core/auth.proto": [
       "AuthService",
-      "UserService",
-      "ProfileLimitationService",
-      "KYCService",
       "CitizenService",
+      "KYCService",
       "PersonalInfoService",
+      "ProfileLimitationService",
       "ProfilePhotoService",
+      "SearchService",
       "SettingsService",
       "UserEventsService",
-      "WalletConnectionService",
-      "SearchService"
+      "UserService",
+      "WalletConnectionService"
     ],
     "proto/core/calendar.proto": [
       "CalendarService"
     ],
     "proto/core/commercial.proto": [
-      "WalletService",
-      "TransactionService",
       "ReferralService",
+      "TransactionService",
       "UserVariableService",
-      "WalletHistoryService"
+      "WalletHistoryService",
+      "WalletService"
     ],
     "proto/core/commercial_rates.proto": [
       "AssetRateService"
     ],
     "proto/core/common.proto": [],
     "proto/core/dynasty.proto": [
+      "DynastyPrizeService",
       "DynastyService",
-      "JoinRequestService",
       "FamilyService",
-      "DynastyPrizeService"
+      "JoinRequestService"
     ],
     "proto/core/features.proto": [
-      "FeatureService",
+      "BuildingService",
+      "CitizenBuildingsService",
+      "CitizenFeaturesService",
       "FeatureMarketplaceService",
       "FeatureProfitService",
-      "BuildingService",
-      "MapsService",
-      "CitizenFeaturesService",
-      "CitizenBuildingsService",
-      "IsicCodeService"
+      "FeatureService",
+      "IsicCodeService",
+      "MapsService"
     ],
     "proto/core/financial.proto": [
       "OrderService",
       "StoreService"
     ],
     "proto/core/levels.proto": [
-      "LevelService",
-      "ActivityService"
+      "ActivityService",
+      "LevelService"
     ],
     "proto/core/notifications.proto": [
+      "EmailService",
       "NotificationService",
-      "SMSService",
-      "EmailService"
+      "SMSService"
     ],
     "proto/core/social.proto": [
-      "FollowService",
-      "ChallengeService"
+      "ChallengeService",
+      "FollowService"
     ],
     "proto/core/storage.proto": [
       "FileStorageService",
       "ImageService"
     ],
     "proto/core/support.proto": [
-      "TicketService",
+      "NoteService",
       "ReportService",
-      "UserEventReportService",
-      "NoteService"
+      "TicketService",
+      "UserEventReportService"
     ],
     "proto/core/training.proto": [
-      "VideoService",
       "CategoryService",
       "CommentService",
-      "ReplyService"
+      "ReplyService",
+      "VideoService"
     ],
     "proto/world3d/protos/auth/auth.proto": [
       "AuthService"
@@ -370,5 +374,3479 @@
     "proto/world3d/src/voice/npc/voiceNpcPublisher.proto": [
       "VoiceNpcPublisher"
     ]
+  },
+  "abi_bundle_sha256": "19082e2373813c11d122093a71fabe70abaa42b3132d20bf883d9d459b62dbd4",
+  "i18n_bundle_sha256": "dce100d2e74e3609a89bb7e4de4b044de8bc044cde9c78950c698ea9f91b06f9",
+  "i18n_locale_digests": {
+    "fa": "5a15534b574d107817e48adf4497d05f0c5dd407d141e84349d415df3c141738",
+    "en": "5870d8bd04d149865d73f830be0c26aa65519da1fd9b97cd2156b2b4d1d53e5d",
+    "ar": "90cc31a3238e6d0d4b8f1c16c45a7c793198a1280898328826bb274f02b2baa3",
+    "ru": "d0d1aac5c2af076f0840e20481d711ef4a541f6aad3c996384633d9750f44825",
+    "zh": "fd921d439c6de4c0dea06dfdb2e2aa59a7a29fe0d4f0a63c768c9dc2a7451ac9",
+    "tr": "4a4492edc69cf019d40c0e7a8d887bd0b2c20f51cef3a64a71ed2b161e44e3bf",
+    "ja": "bcb605a2612fc8d018be11d5aea7dac347098470c87614af527e2f91ff17a585"
+  },
+  "proto_rpcs": {
+    "proto/canonical/v1/auth_bridge.proto": {
+      "CanonicalAuthBridgeService": [
+        "IntrospectCitizenSession",
+        "VerifyAccessToken"
+      ]
+    },
+    "proto/core/auth.proto": {
+      "AuthService": [
+        "Callback",
+        "CheckAccountSecurity",
+        "GetMe",
+        "Logout",
+        "Redirect",
+        "Register",
+        "RequestAccountSecurity",
+        "SendMobileChangeCode",
+        "ValidateToken",
+        "VerifyAccountSecurity",
+        "VerifyMobileChange"
+      ],
+      "UserService": [
+        "GetProfileLimitations",
+        "GetUser",
+        "GetUserFeaturesCount",
+        "GetUserLevel",
+        "GetUserLevels",
+        "GetUserProfile",
+        "GetUserWallet",
+        "ListUsers",
+        "UpdateProfile"
+      ],
+      "ProfileLimitationService": [
+        "CreateProfileLimitation",
+        "DeleteProfileLimitation",
+        "UpdateProfileLimitation"
+      ],
+      "KYCService": [
+        "CreateBankAccount",
+        "DeleteBankAccount",
+        "GetBankAccount",
+        "GetKYC",
+        "ListBankAccounts",
+        "UpdateBankAccount",
+        "UpdateKYC"
+      ],
+      "CitizenService": [
+        "GetCitizenLevel",
+        "GetCitizenProfile",
+        "GetCitizenReferralChart",
+        "GetCitizenReferrals",
+        "GetCitizenUserInfo"
+      ],
+      "PersonalInfoService": [
+        "GetPersonalInfo",
+        "UpdatePersonalInfo"
+      ],
+      "ProfilePhotoService": [
+        "DeleteProfilePhoto",
+        "GetProfilePhoto",
+        "ListProfilePhotos",
+        "UploadProfilePhoto"
+      ],
+      "SettingsService": [
+        "GetGeneralSettings",
+        "GetPrivacySettings",
+        "GetSettings",
+        "UpdateGeneralSettings",
+        "UpdatePrivacySettings",
+        "UpdateSettings"
+      ],
+      "UserEventsService": [
+        "CloseEventReport",
+        "GetUserEvent",
+        "ListUserEvents",
+        "ReportUserEvent",
+        "SendReportResponse"
+      ],
+      "WalletConnectionService": [
+        "CheckRegistered",
+        "GetLinkNonce",
+        "GetSecurityNonce",
+        "LinkWallet",
+        "VerifySecuritySignature"
+      ],
+      "SearchService": [
+        "SearchIsicCodes",
+        "SearchUsers"
+      ]
+    },
+    "proto/core/calendar.proto": {
+      "CalendarService": [
+        "AddInteraction",
+        "FilterByDateRange",
+        "GetEvent",
+        "GetEvents",
+        "GetLatestVersion"
+      ]
+    },
+    "proto/core/commercial.proto": {
+      "WalletService": [
+        "AddBalance",
+        "CreateWallet",
+        "DeductBalance",
+        "GetWallet",
+        "LockBalance",
+        "SettleFeaturePurchase",
+        "UnlockBalance"
+      ],
+      "TransactionService": [
+        "CreateTransaction",
+        "GetLatestTransaction",
+        "ListTransactions"
+      ],
+      "ReferralService": [
+        "ProcessReferral"
+      ],
+      "UserVariableService": [
+        "CreateUserVariables"
+      ],
+      "WalletHistoryService": [
+        "GetWalletHistoryChart",
+        "GetWalletHistorySummary"
+      ]
+    },
+    "proto/core/commercial_rates.proto": {
+      "AssetRateService": [
+        "GetAssetRate"
+      ]
+    },
+    "proto/core/dynasty.proto": {
+      "DynastyService": [
+        "CreateDynasty",
+        "GetDynasty",
+        "GetUserDynasty",
+        "UpdateDynastyFeature"
+      ],
+      "JoinRequestService": [
+        "AcceptJoinRequest",
+        "DeleteJoinRequest",
+        "GetDefaultPermissions",
+        "GetJoinRequest",
+        "GetReceivedRequests",
+        "GetSentRequests",
+        "RejectJoinRequest",
+        "SearchUsers",
+        "SendJoinRequest"
+      ],
+      "FamilyService": [
+        "GetFamily",
+        "GetFamilyMembers",
+        "SetChildPermissions"
+      ],
+      "DynastyPrizeService": [
+        "ClaimPrize",
+        "GetPrize",
+        "GetPrizes"
+      ]
+    },
+    "proto/core/features.proto": {
+      "FeatureService": [
+        "AddFeatureImages",
+        "AddMyFeatureImages",
+        "GetFeature",
+        "GetFeatureTradeHistory",
+        "GetMyFeature",
+        "GetMyFeatures",
+        "ListFeatures",
+        "ListMyFeatures",
+        "RemoveMyFeatureImage",
+        "SearchFeatures",
+        "UpdateFeature",
+        "UpdateMyFeature"
+      ],
+      "FeatureMarketplaceService": [
+        "AcceptBuyRequest",
+        "BuyFeature",
+        "CreateSellRequest",
+        "DeleteBuyRequest",
+        "DeleteSellRequest",
+        "ListBuyRequests",
+        "ListFeatureSellRequests",
+        "ListReceivedBuyRequests",
+        "ListSellRequests",
+        "RejectBuyRequest",
+        "RequestGracePeriod",
+        "SendBuyRequest",
+        "UpdateGracePeriod"
+      ],
+      "FeatureProfitService": [
+        "GetHourlyProfitTimePercentage",
+        "GetHourlyProfits",
+        "GetProfitsByApplication",
+        "GetSingleProfit"
+      ],
+      "BuildingService": [
+        "BuildFeature",
+        "CreateBuildingEntryCoupon",
+        "DestroyBuilding",
+        "EnterBuilding",
+        "ExitBuilding",
+        "GetBuildPackage",
+        "GetBuildingEntryConfig",
+        "GetBuildings",
+        "ListBuildingEntryCoupons",
+        "ListCompletedBuildings",
+        "SetBuildingEntryConfig",
+        "UpdateBuilding",
+        "UpdateBuildingInformation"
+      ],
+      "MapsService": [
+        "GetMap",
+        "GetMapBorder",
+        "ListMaps"
+      ],
+      "CitizenFeaturesService": [
+        "GetCitizenFeatureChart",
+        "GetCitizenFeatureSummary",
+        "ListCitizenFeatures"
+      ],
+      "CitizenBuildingsService": [
+        "GetCitizenBuildingChart",
+        "GetCitizenBuildingSummary",
+        "ListCitizenBuildings"
+      ],
+      "IsicCodeService": [
+        "ListIsicCodes"
+      ]
+    },
+    "proto/core/financial.proto": {
+      "OrderService": [
+        "CreateOrder",
+        "HandleCallback"
+      ],
+      "StoreService": [
+        "GetStorePackages"
+      ]
+    },
+    "proto/core/levels.proto": {
+      "LevelService": [
+        "ClaimPrize",
+        "GetAllLevels",
+        "GetLevel",
+        "GetLevelGem",
+        "GetLevelGeneralInfo",
+        "GetLevelGift",
+        "GetLevelLicenses",
+        "GetLevelMetadata",
+        "GetLevelPrizes",
+        "GetUserLevel"
+      ],
+      "ActivityService": [
+        "GetUserActivities",
+        "LogActivity",
+        "RecordDeposit",
+        "RecordFollower",
+        "RecordTrade",
+        "UpdateActivityScore"
+      ]
+    },
+    "proto/core/notifications.proto": {
+      "NotificationService": [
+        "GetNotification",
+        "GetNotifications",
+        "MarkAllAsRead",
+        "MarkAsRead",
+        "SendNotification"
+      ],
+      "SMSService": [
+        "SendOTP",
+        "SendSMS"
+      ],
+      "EmailService": [
+        "SendEmail"
+      ]
+    },
+    "proto/core/social.proto": {
+      "FollowService": [
+        "Follow",
+        "GetFollowers",
+        "GetFollowing",
+        "Remove",
+        "Unfollow"
+      ],
+      "ChallengeService": [
+        "GetAdvertisement",
+        "GetQuestion",
+        "GetTimings",
+        "SubmitAnswer"
+      ]
+    },
+    "proto/core/storage.proto": {
+      "FileStorageService": [
+        "ChunkUpload",
+        "DeleteFile",
+        "GetFile",
+        "GetFilesByEntity",
+        "UploadFile"
+      ],
+      "ImageService": [
+        "CreateImage",
+        "DeleteImage",
+        "GetImages"
+      ]
+    },
+    "proto/core/support.proto": {
+      "TicketService": [
+        "AddResponse",
+        "CloseTicket",
+        "CreateTicket",
+        "GetTicket",
+        "GetTickets",
+        "UpdateTicket"
+      ],
+      "ReportService": [
+        "CreateReport",
+        "GetReport",
+        "GetReports"
+      ],
+      "UserEventReportService": [
+        "CloseUserEventReport",
+        "CreateUserEvent",
+        "GetUserEvent",
+        "GetUserEvents",
+        "ReportUserEvent",
+        "SendEventReportResponse"
+      ],
+      "NoteService": [
+        "CreateNote",
+        "DeleteNote",
+        "GetNote",
+        "GetNotes",
+        "UpdateNote"
+      ]
+    },
+    "proto/core/training.proto": {
+      "VideoService": [
+        "AddInteraction",
+        "GetVideo",
+        "GetVideoByFileName",
+        "GetVideos",
+        "IncrementView",
+        "SearchVideos"
+      ],
+      "CategoryService": [
+        "GetCategories",
+        "GetCategory",
+        "GetCategoryVideos",
+        "GetSubCategory"
+      ],
+      "CommentService": [
+        "AddComment",
+        "AddCommentInteraction",
+        "DeleteComment",
+        "GetComments",
+        "ReportComment",
+        "UpdateComment"
+      ],
+      "ReplyService": [
+        "AddReply",
+        "AddReplyInteraction",
+        "DeleteReply",
+        "GetReplies",
+        "UpdateReply"
+      ]
+    },
+    "proto/world3d/protos/auth/auth.proto": {
+      "AuthService": [
+        "GetMicroserviceUserData",
+        "GetUserData",
+        "Login",
+        "LoginWithMicroservice",
+        "Logout",
+        "LogoutAllDevices",
+        "Refresh",
+        "Register"
+      ]
+    },
+    "proto/world3d/protos/health.proto": {
+      "HealthService": [
+        "Check"
+      ]
+    },
+    "proto/world3d/protos/realtime/realtime.proto": {
+      "RealtimeService": [
+        "Ping"
+      ]
+    },
+    "proto/world3d/protos/realtime/realtime_stream.proto": {
+      "RealtimeStreamService": [
+        "Open"
+      ]
+    },
+    "proto/world3d/src/voice/npc/voiceNpcPublisher.proto": {
+      "VoiceNpcPublisher": [
+        "AuthorizeSession",
+        "CloseSession",
+        "Publish",
+        "SetRecordingConsent"
+      ]
+    }
+  },
+  "proto_fields": {
+    "proto/canonical/v1/auth_bridge.proto": {
+      "IntrospectCitizenSessionRequest": {
+        "session_id": 1
+      },
+      "IntrospectCitizenSessionResponse": {
+        "active": 1,
+        "citizen": 2,
+        "status": 3
+      },
+      "VerifyAccessTokenRequest": {
+        "access_token": 1,
+        "required_scope": 2
+      },
+      "VerifyAccessTokenResponse": {
+        "citizen": 2,
+        "expires_at_unix": 3,
+        "scopes": 4,
+        "valid": 1
+      }
+    },
+    "proto/canonical/v1/common.proto": {
+      "CitizenIdentityRef": {
+        "citizen_id": 1,
+        "user_uuid": 2
+      },
+      "PaginationRequest": {
+        "page": 1,
+        "page_size": 2
+      },
+      "StandardStatus": {
+        "code": 1,
+        "message": 2,
+        "trace_id": 3
+      }
+    },
+    "proto/core/auth.proto": {
+      "BankAccountResponse": {
+        "bank_name": 2,
+        "card_num": 4,
+        "errors": 6,
+        "id": 1,
+        "shaba_num": 3,
+        "status": 5
+      },
+      "CallbackRequest": {
+        "code": 2,
+        "state": 1,
+        "wallet_login": 3
+      },
+      "CallbackResponse": {
+        "expires_at": 2,
+        "redirect_url": 3,
+        "token": 1
+      },
+      "ChartDataPoint": {
+        "count": 2,
+        "label": 1,
+        "total_amount": 3
+      },
+      "CheckAccountSecurityRequest": {
+        "user_id": 1
+      },
+      "CheckAccountSecurityResponse": {
+        "unlocked": 1
+      },
+      "CheckWalletRegisteredRequest": {
+        "wallet_address": 1
+      },
+      "CheckWalletRegisteredResponse": {
+        "already_registered": 1,
+        "user_code": 2
+      },
+      "CitizenCustoms": {
+        "about": 8,
+        "education": 2,
+        "loved_city": 3,
+        "loved_country": 4,
+        "loved_language": 5,
+        "memory": 7,
+        "occupation": 1,
+        "passions": 9,
+        "prediction": 6,
+        "problem_solving": 10
+      },
+      "CitizenKYC": {
+        "address": 7,
+        "birth_date": 4,
+        "email": 6,
+        "fname": 2,
+        "lname": 3,
+        "nationality": 1,
+        "phone": 5
+      },
+      "CitizenLevel": {
+        "id": 1,
+        "image": 5,
+        "name": 2,
+        "score": 4,
+        "slug": 3
+      },
+      "CitizenLevelSummary": {
+        "score": 2,
+        "slug": 1
+      },
+      "CitizenProfileResponse": {
+        "achieved_levels": 11,
+        "avatar": 12,
+        "code": 3,
+        "current_level": 10,
+        "customs": 7,
+        "kyc": 2,
+        "name": 4,
+        "position": 5,
+        "profile_photos": 1,
+        "registered_at": 6,
+        "score": 8,
+        "score_percentage_to_next_level": 9
+      },
+      "CitizenReferral": {
+        "code": 2,
+        "id": 1,
+        "image": 4,
+        "name": 3,
+        "referrer_orders": 5
+      },
+      "CitizenReferralChartResponse": {
+        "data": 1
+      },
+      "CitizenReferralsResponse": {
+        "data": 1,
+        "meta": 2
+      },
+      "CloseEventReportRequest": {
+        "event_id": 2,
+        "user_id": 1
+      },
+      "CreateBankAccountRequest": {
+        "bank_name": 2,
+        "card_num": 4,
+        "shaba_num": 3,
+        "user_id": 1
+      },
+      "CreateProfileLimitationRequest": {
+        "limited_user_id": 2,
+        "limiter_user_id": 1,
+        "note": 4,
+        "options": 3
+      },
+      "DeleteBankAccountRequest": {
+        "bank_account_id": 2,
+        "user_id": 1
+      },
+      "DeleteProfileLimitationRequest": {
+        "limitation_id": 1,
+        "limiter_user_id": 2
+      },
+      "DeleteProfilePhotoRequest": {
+        "profile_photo_id": 2,
+        "user_id": 1
+      },
+      "GetBankAccountRequest": {
+        "bank_account_id": 2,
+        "user_id": 1
+      },
+      "GetCitizenLevelRequest": {
+        "code": 1
+      },
+      "GetCitizenLevelResponse": {
+        "level": 1
+      },
+      "GetCitizenProfileRequest": {
+        "code": 1
+      },
+      "GetCitizenReferralChartRequest": {
+        "code": 1,
+        "range": 2
+      },
+      "GetCitizenReferralsRequest": {
+        "code": 1,
+        "page": 3,
+        "search": 2
+      },
+      "GetCitizenUserInfoRequest": {
+        "code": 1
+      },
+      "GetCitizenUserInfoResponse": {
+        "privacy": 2,
+        "user_id": 1
+      },
+      "GetGeneralSettingsRequest": {
+        "user_id": 1
+      },
+      "GetGeneralSettingsResponse": {
+        "data": 1
+      },
+      "GetKYCRequest": {
+        "user_id": 1
+      },
+      "GetMeRequest": {
+        "token": 1
+      },
+      "GetPersonalInfoRequest": {
+        "user_id": 1
+      },
+      "GetPersonalInfoResponse": {
+        "data": 1
+      },
+      "GetPrivacySettingsRequest": {
+        "user_id": 1
+      },
+      "GetPrivacySettingsResponse": {
+        "data": 1
+      },
+      "GetProfileLimitationsRequest": {
+        "caller_user_id": 1,
+        "target_user_id": 2
+      },
+      "GetProfileLimitationsResponse": {
+        "data": 1
+      },
+      "GetProfilePhotoRequest": {
+        "profile_photo_id": 1
+      },
+      "GetSettingsRequest": {
+        "user_id": 1
+      },
+      "GetSettingsResponse": {
+        "data": 1
+      },
+      "GetUserEventRequest": {
+        "event_id": 2,
+        "user_id": 1
+      },
+      "GetUserEventResponse": {
+        "data": 1
+      },
+      "GetUserFeaturesCountRequest": {
+        "user_id": 1
+      },
+      "GetUserFeaturesCountResponse": {
+        "data": 1
+      },
+      "GetUserLevelRequest": {
+        "user_id": 1
+      },
+      "GetUserLevelsRequest": {
+        "user_id": 1
+      },
+      "GetUserLevelsResponse": {
+        "data": 1
+      },
+      "GetUserProfileRequest": {
+        "user_id": 1,
+        "viewer_user_id": 2
+      },
+      "GetUserProfileResponse": {
+        "data": 1
+      },
+      "GetUserRequest": {
+        "user_id": 1
+      },
+      "GetUserWalletRequest": {
+        "user_id": 1
+      },
+      "GetWalletLinkNonceRequest": {
+        "address": 2,
+        "user_id": 1
+      },
+      "GetWalletNonceResponse": {
+        "nonce": 1
+      },
+      "GetWalletSecurityNonceRequest": {
+        "address": 2,
+        "user_id": 1
+      },
+      "Image": {
+        "id": 1,
+        "imageable_id": 4,
+        "imageable_type": 3,
+        "url": 2
+      },
+      "IsicCodeResult": {
+        "code": 3,
+        "id": 1,
+        "name": 2
+      },
+      "KYC": {
+        "birthdate": 7,
+        "created_at": 9,
+        "fname": 3,
+        "full_name": 5,
+        "id": 1,
+        "lname": 4,
+        "national_code": 8,
+        "status": 6,
+        "updated_at": 10,
+        "user_id": 2
+      },
+      "KYCResponse": {
+        "birthdate": 6,
+        "errors": 10,
+        "fname": 3,
+        "gender": 11,
+        "id": 1,
+        "lname": 4,
+        "melli_card": 2,
+        "melli_code": 5,
+        "province": 7,
+        "status": 8,
+        "video": 9
+      },
+      "Level": {
+        "description": 3,
+        "gem": 7,
+        "id": 1,
+        "image_url": 6,
+        "score": 4,
+        "slug": 5,
+        "title": 2
+      },
+      "LevelGem": {
+        "png_file": 1
+      },
+      "LinkWalletRequest": {
+        "address": 2,
+        "ip": 4,
+        "signature": 3,
+        "user_id": 1
+      },
+      "LinkWalletResponse": {
+        "message": 1,
+        "wallet_address": 2
+      },
+      "ListBankAccountsRequest": {
+        "user_id": 1
+      },
+      "ListBankAccountsResponse": {
+        "data": 1
+      },
+      "ListProfilePhotosRequest": {
+        "user_id": 1
+      },
+      "ListProfilePhotosResponse": {
+        "data": 1
+      },
+      "ListUserEventsRequest": {
+        "page": 2,
+        "user_id": 1
+      },
+      "ListUserEventsResponse": {
+        "data": 1,
+        "pagination": 2
+      },
+      "ListUsersRequest": {
+        "order_by": 2,
+        "page": 3,
+        "search": 1
+      },
+      "ListUsersResponse": {
+        "data": 1,
+        "links": 2,
+        "meta": 3
+      },
+      "LogoutRequest": {
+        "token": 1
+      },
+      "Notification": {
+        "created_at": 4,
+        "data": 3,
+        "id": 1,
+        "read_at": 5,
+        "type": 2
+      },
+      "NotificationSettingsData": {
+        "announcements_email": 2,
+        "announcements_sms": 1,
+        "id": 11,
+        "login_verification_email": 6,
+        "login_verification_sms": 5,
+        "reports_email": 4,
+        "reports_sms": 3,
+        "trades_email": 10,
+        "trades_sms": 9,
+        "transactions_email": 8,
+        "transactions_sms": 7
+      },
+      "PaginationLinks": {
+        "first": 1,
+        "last": 2,
+        "next": 4,
+        "prev": 3
+      },
+      "PaginationMeta": {
+        "current_page": 1,
+        "next_page_url": 2,
+        "prev_page_url": 3
+      },
+      "PersonalInfoData": {
+        "about": 9,
+        "education": 2,
+        "loved_city": 4,
+        "loved_country": 5,
+        "loved_language": 6,
+        "memory": 3,
+        "occupation": 1,
+        "passions": 10,
+        "prediction": 8,
+        "problem_solving": 7
+      },
+      "ProfileLimitation": {
+        "created_at": 6,
+        "id": 1,
+        "limited_user_id": 3,
+        "limiter_user_id": 2,
+        "note": 5,
+        "options": 4,
+        "updated_at": 7
+      },
+      "ProfileLimitationOptions": {
+        "follow": 1,
+        "send_message": 2,
+        "send_ticket": 4,
+        "share": 3,
+        "view_features_locations": 6,
+        "view_profile_images": 5
+      },
+      "ProfileLimitationResponse": {
+        "data": 1
+      },
+      "ProfilePhoto": {
+        "id": 1,
+        "url": 2
+      },
+      "ProfilePhotoResponse": {
+        "id": 1,
+        "url": 2
+      },
+      "RedirectRequest": {
+        "back_url": 2,
+        "redirect_to": 1
+      },
+      "RedirectResponse": {
+        "url": 1
+      },
+      "ReferralChartData": {
+        "chart_data": 3,
+        "total_referral_orders_amount": 2,
+        "total_referrals_count": 1
+      },
+      "ReferrerOrder": {
+        "amount": 2,
+        "created_at": 3,
+        "id": 1
+      },
+      "RegisterRequest": {
+        "back_url": 1,
+        "referral": 2
+      },
+      "RegisterResponse": {
+        "url": 1
+      },
+      "ReportUserEventRequest": {
+        "event_description": 4,
+        "event_id": 2,
+        "suspecious_citizen": 3,
+        "user_id": 1
+      },
+      "RequestAccountSecurityRequest": {
+        "phone": 3,
+        "time_minutes": 2,
+        "user_id": 1
+      },
+      "SearchIsicCodesRequest": {
+        "search_term": 1
+      },
+      "SearchIsicCodesResponse": {
+        "data": 1
+      },
+      "SearchUserResult": {
+        "code": 2,
+        "followers": 4,
+        "id": 1,
+        "is_following": 7,
+        "level": 5,
+        "name": 3,
+        "photo": 6
+      },
+      "SearchUsersRequest": {
+        "search_term": 1
+      },
+      "SearchUsersResponse": {
+        "data": 1
+      },
+      "SendMobileChangeCodeRequest": {
+        "mobile": 2,
+        "user_id": 1
+      },
+      "SendReportResponseRequest": {
+        "event_id": 2,
+        "response": 3,
+        "user_id": 1
+      },
+      "Settings": {
+        "automatic_logout": 7,
+        "checkout_days_count": 6,
+        "details": 5,
+        "id": 1,
+        "level": 4,
+        "notifications": 9,
+        "privacy": 8,
+        "status": 3,
+        "user_id": 2
+      },
+      "SettingsData": {
+        "automatic_logout": 2,
+        "available_reset_mobile_resets": 3,
+        "checkout_days_count": 1
+      },
+      "UpdateBankAccountRequest": {
+        "bank_account_id": 2,
+        "bank_name": 3,
+        "card_num": 5,
+        "shaba_num": 4,
+        "user_id": 1
+      },
+      "UpdateGeneralSettingsRequest": {
+        "notifications": 3,
+        "setting_id": 2,
+        "user_id": 1
+      },
+      "UpdateGeneralSettingsResponse": {
+        "data": 1
+      },
+      "UpdateKYCRequest": {
+        "birthdate": 5,
+        "fname": 2,
+        "gender": 12,
+        "lname": 3,
+        "melli_card_content_type": 9,
+        "melli_card_data": 7,
+        "melli_card_filename": 8,
+        "melli_code": 4,
+        "province": 6,
+        "user_id": 1,
+        "verify_text_id": 11,
+        "video": 10
+      },
+      "UpdatePersonalInfoRequest": {
+        "about": 10,
+        "education": 3,
+        "loved_city": 5,
+        "loved_country": 6,
+        "loved_language": 7,
+        "memory": 4,
+        "occupation": 2,
+        "passions": 11,
+        "prediction": 9,
+        "problem_solving": 8,
+        "user_id": 1
+      },
+      "UpdatePrivacySettingsRequest": {
+        "key": 2,
+        "user_id": 1,
+        "value": 3
+      },
+      "UpdateProfileLimitationRequest": {
+        "limitation_id": 1,
+        "limiter_user_id": 2,
+        "note": 4,
+        "options": 3
+      },
+      "UpdateProfileRequest": {
+        "email": 3,
+        "name": 2,
+        "phone": 4,
+        "user_id": 1
+      },
+      "UpdateSettingsRequest": {
+        "automatic_logout": 3,
+        "checkout_days_count": 2,
+        "setting": 4,
+        "status": 5,
+        "user_id": 1
+      },
+      "UploadProfilePhotoRequest": {
+        "content_type": 4,
+        "filename": 3,
+        "image_data": 2,
+        "user_id": 1
+      },
+      "User": {
+        "access_token": 12,
+        "code": 5,
+        "created_at": 9,
+        "email": 3,
+        "email_verified_at": 10,
+        "expires_in": 15,
+        "id": 1,
+        "ip": 16,
+        "last_seen": 8,
+        "name": 2,
+        "phone": 4,
+        "phone_verified_at": 11,
+        "referrer_id": 6,
+        "refresh_token": 13,
+        "score": 7,
+        "token_type": 14
+      },
+      "UserEventReportResource": {
+        "closed": 5,
+        "date": 6,
+        "event_description": 3,
+        "id": 1,
+        "responses": 8,
+        "status": 4,
+        "suspecious_citizen": 2,
+        "time": 7
+      },
+      "UserEventReportResponse": {
+        "data": 1
+      },
+      "UserEventReportResponseResource": {
+        "date": 4,
+        "id": 1,
+        "response": 3,
+        "responser_name": 2,
+        "time": 5
+      },
+      "UserEventReportResponseResponse": {
+        "data": 1
+      },
+      "UserEventResource": {
+        "date": 6,
+        "device": 4,
+        "event": 2,
+        "id": 1,
+        "ip": 3,
+        "report": 8,
+        "status": 5,
+        "time": 7
+      },
+      "UserFeaturesCountData": {
+        "amoozeshi_features_count": 3,
+        "maskoni_features_count": 1,
+        "tejari_features_count": 2
+      },
+      "UserLevelData": {
+        "latest_level": 1,
+        "previous_levels": 2,
+        "score_percentage_to_next_level": 3
+      },
+      "UserLevelInfo": {
+        "current": 1,
+        "previous": 2
+      },
+      "UserLevelResponse": {
+        "level": 1,
+        "percentage_to_next": 3,
+        "score": 2
+      },
+      "UserListItem": {
+        "code": 3,
+        "id": 1,
+        "levels": 5,
+        "name": 2,
+        "profile_photo": 6,
+        "score": 4
+      },
+      "UserProfileData": {
+        "code": 3,
+        "followers_count": 6,
+        "following_count": 7,
+        "id": 1,
+        "name": 2,
+        "profile_images": 5,
+        "registered_at": 4
+      },
+      "UserResponse": {
+        "access_token": 4,
+        "automatic_logout": 5,
+        "birthdate": 14,
+        "code": 6,
+        "has_wallet": 15,
+        "hourly_profit_time_percentage": 12,
+        "id": 1,
+        "image": 8,
+        "level": 7,
+        "name": 2,
+        "socre_percentage_to_next_level": 10,
+        "token": 3,
+        "unread_notifications_count": 9,
+        "verified_kyc": 13,
+        "wallet_address": 16,
+        "wallet_login": 17
+      },
+      "UserWalletResponse": {
+        "blue": 4,
+        "effect": 7,
+        "irr": 2,
+        "psc": 1,
+        "red": 3,
+        "satisfaction": 6,
+        "yellow": 5
+      },
+      "ValidateTokenRequest": {
+        "token": 1
+      },
+      "ValidateTokenResponse": {
+        "email": 3,
+        "user_id": 2,
+        "valid": 1,
+        "wallet_login": 4
+      },
+      "VerifyAccountSecurityRequest": {
+        "code": 2,
+        "ip": 3,
+        "user_agent": 4,
+        "user_id": 1
+      },
+      "VerifyMobileChangeRequest": {
+        "code": 2,
+        "ip": 3,
+        "user_agent": 4,
+        "user_id": 1
+      },
+      "VerifyWalletSecuritySignatureRequest": {
+        "address": 2,
+        "duration": 4,
+        "ip": 5,
+        "signature": 3,
+        "user_agent": 6,
+        "user_id": 1
+      },
+      "VerifyWalletSecuritySignatureResponse": {
+        "message": 1,
+        "until": 2
+      },
+      "VideoInfo": {
+        "name": 2,
+        "path": 1
+      }
+    },
+    "proto/core/calendar.proto": {
+      "AddInteractionRequest": {
+        "event_id": 1,
+        "liked": 3,
+        "user_id": 2
+      },
+      "EventResponse": {
+        "btn_link": 8,
+        "btn_name": 7,
+        "color": 9,
+        "description": 3,
+        "dislikes": 12,
+        "ends_at": 5,
+        "id": 1,
+        "image": 10,
+        "is_version": 15,
+        "likes": 11,
+        "starts_at": 4,
+        "title": 2,
+        "user_interaction": 13,
+        "version_title": 14,
+        "views": 6
+      },
+      "EventsResponse": {
+        "events": 1,
+        "has_more": 3,
+        "pagination": 2
+      },
+      "FilterByDateRangeRequest": {
+        "end_date": 2,
+        "start_date": 1
+      },
+      "GetEventRequest": {
+        "event_id": 1,
+        "user_id": 2
+      },
+      "GetEventsRequest": {
+        "date": 3,
+        "pagination": 5,
+        "search": 2,
+        "type": 1,
+        "user_id": 4
+      },
+      "LatestVersionResponse": {
+        "version_title": 1
+      },
+      "SimplifiedEventResponse": {
+        "color": 5,
+        "ends_at": 4,
+        "id": 1,
+        "starts_at": 3,
+        "title": 2
+      },
+      "SimplifiedEventsResponse": {
+        "events": 1
+      },
+      "UserInteraction": {
+        "has_disliked": 2,
+        "has_liked": 1
+      }
+    },
+    "proto/core/commercial.proto": {
+      "AddBalanceRequest": {
+        "amount": 3,
+        "asset": 2,
+        "idempotency_key": 4,
+        "user_id": 1
+      },
+      "AddBalanceResponse": {
+        "message": 2,
+        "success": 1,
+        "wallet": 3
+      },
+      "CreateTransactionRequest": {
+        "action": 4,
+        "amount": 3,
+        "asset": 2,
+        "payable_id": 7,
+        "payable_type": 6,
+        "status": 5,
+        "user_id": 1
+      },
+      "CreateUserVariablesRequest": {
+        "user_id": 1
+      },
+      "CreateWalletRequest": {
+        "user_id": 1
+      },
+      "DeductBalanceRequest": {
+        "amount": 3,
+        "asset": 2,
+        "idempotency_key": 4,
+        "user_id": 1
+      },
+      "DeductBalanceResponse": {
+        "message": 2,
+        "success": 1,
+        "wallet": 3
+      },
+      "GetLatestTransactionRequest": {
+        "user_id": 1
+      },
+      "GetWalletHistoryChartRequest": {
+        "assets": 3,
+        "period": 2,
+        "privacy": 4,
+        "user_id": 1
+      },
+      "GetWalletHistoryChartResponse": {
+        "data": 1,
+        "period": 2
+      },
+      "GetWalletHistorySummaryRequest": {
+        "assets": 3,
+        "period": 2,
+        "privacy": 4,
+        "user_id": 1
+      },
+      "GetWalletHistorySummaryResponse": {
+        "data": 1,
+        "period": 2
+      },
+      "GetWalletRequest": {
+        "user_id": 1
+      },
+      "LatestTransactionResponse": {
+        "latest_order": 3,
+        "latest_payment": 2,
+        "latest_transaction": 1
+      },
+      "ListTransactionsRequest": {
+        "action": 8,
+        "asset": 9,
+        "end_date_time": 6,
+        "page": 2,
+        "per_page": 3,
+        "search": 4,
+        "start_date_time": 5,
+        "status": 7,
+        "type": 10,
+        "user_id": 1
+      },
+      "ListTransactionsResponse": {
+        "current_page": 2,
+        "has_more_pages": 3,
+        "transactions": 1
+      },
+      "LockBalanceRequest": {
+        "amount": 3,
+        "asset": 2,
+        "reason": 4,
+        "user_id": 1
+      },
+      "Order": {
+        "amount": 4,
+        "asset": 3,
+        "created_at": 6,
+        "id": 1,
+        "status": 5,
+        "user_id": 2
+      },
+      "Payment": {
+        "amount": 6,
+        "card_pan": 4,
+        "created_at": 8,
+        "gateway": 5,
+        "id": 1,
+        "product": 7,
+        "ref_id": 3,
+        "user_id": 2
+      },
+      "ProcessReferralRequest": {
+        "amount": 4,
+        "asset": 3,
+        "buyer_user_id": 1,
+        "order_id": 2
+      },
+      "SettleFeaturePurchaseRequest": {
+        "buyer_id": 2,
+        "buyer_irr": 5,
+        "buyer_psc": 4,
+        "idempotency_key": 1,
+        "seller_id": 3,
+        "seller_irr": 7,
+        "seller_psc": 6
+      },
+      "Transaction": {
+        "action": 5,
+        "amount": 4,
+        "asset": 3,
+        "created_at": 11,
+        "id": 1,
+        "payable_id": 10,
+        "payable_type": 9,
+        "ref_id": 8,
+        "status": 6,
+        "token": 7,
+        "updated_at": 12,
+        "user_id": 2
+      },
+      "TransactionResource": {
+        "action": 5,
+        "amount": 4,
+        "asset": 3,
+        "date": 7,
+        "id": 1,
+        "status": 6,
+        "time": 8,
+        "type": 2
+      },
+      "UnlockBalanceRequest": {
+        "amount": 3,
+        "asset": 2,
+        "user_id": 1
+      },
+      "Wallet": {
+        "blue": 6,
+        "created_at": 10,
+        "effect": 9,
+        "id": 1,
+        "irr": 4,
+        "psc": 3,
+        "red": 5,
+        "satisfaction": 8,
+        "updated_at": 11,
+        "user_id": 2,
+        "yellow": 7
+      },
+      "WalletAssetCard": {
+        "asset": 1,
+        "current_balance": 2,
+        "direction": 6,
+        "growth_percent": 5,
+        "period_income": 3,
+        "period_spending": 4,
+        "privacy_restricted": 7
+      },
+      "WalletAssetChartSeries": {
+        "income": 1,
+        "spending": 2
+      },
+      "WalletChartPoint": {
+        "amount": 2,
+        "label": 1
+      },
+      "WalletResponse": {
+        "blue": 4,
+        "effect": 7,
+        "irr": 2,
+        "psc": 1,
+        "red": 3,
+        "satisfaction": 6,
+        "yellow": 5
+      }
+    },
+    "proto/core/commercial_rates.proto": {
+      "GetAssetRateRequest": {
+        "asset": 1
+      },
+      "GetAssetRateResponse": {
+        "rial_per_unit": 1
+      }
+    },
+    "proto/core/common.proto": {
+      "Error": {
+        "code": 1,
+        "details": 3,
+        "message": 2
+      },
+      "PaginationMeta": {
+        "current_page": 1,
+        "last_page": 4,
+        "per_page": 2,
+        "total": 3
+      },
+      "PaginationRequest": {
+        "page": 1,
+        "per_page": 2
+      },
+      "Timestamp": {
+        "nanos": 2,
+        "seconds": 1
+      },
+      "UserBasic": {
+        "code": 2,
+        "email": 4,
+        "id": 1,
+        "level": 6,
+        "name": 3,
+        "profile_photo": 5
+      },
+      "ValidationError": {
+        "errors": 1
+      },
+      "Wallet": {
+        "blue": 4,
+        "effect": 7,
+        "irr": 2,
+        "psc": 1,
+        "red": 3,
+        "satisfaction": 6,
+        "yellow": 5
+      }
+    },
+    "proto/core/dynasty.proto": {
+      "AcceptJoinRequestRequest": {
+        "request_id": 1,
+        "user_id": 2
+      },
+      "AvailableFeature": {
+        "area": 5,
+        "density": 3,
+        "id": 1,
+        "properties_id": 2,
+        "stability": 4
+      },
+      "ChildPermissions": {
+        "BFR": 2,
+        "COTB": 11,
+        "DM": 6,
+        "ESOO": 10,
+        "JU": 5,
+        "PIC": 9,
+        "PITC": 8,
+        "PIUP": 7,
+        "SF": 3,
+        "W": 4,
+        "verified": 1
+      },
+      "ClaimPrizeRequest": {
+        "prize_id": 1,
+        "user_id": 2
+      },
+      "CreateDynastyRequest": {
+        "feature_id": 2,
+        "user_id": 1
+      },
+      "DefaultPermissionsResponse": {
+        "permissions": 1
+      },
+      "DeleteJoinRequestRequest": {
+        "request_id": 1,
+        "user_id": 2
+      },
+      "DynastyFeature": {
+        "area": 3,
+        "coordinates": 8,
+        "density": 4,
+        "family_members_count": 6,
+        "feature_profit_increase": 5,
+        "id": 1,
+        "last_updated": 7,
+        "properties_id": 2
+      },
+      "DynastyPrize": {
+        "accumulated_capital_reserve": 5,
+        "collected": 8,
+        "data_storage": 6,
+        "id": 1,
+        "introduction_profit_increase": 4,
+        "member": 2,
+        "psc": 7,
+        "satisfaction": 3
+      },
+      "DynastyResponse": {
+        "created_at": 4,
+        "dynasty_feature": 6,
+        "family_id": 3,
+        "features": 7,
+        "id": 2,
+        "prizes": 8,
+        "profile_image": 5,
+        "user_has_dynasty": 1
+      },
+      "FamilyMember": {
+        "created_at": 5,
+        "id": 1,
+        "online": 6,
+        "relationship": 3,
+        "user_id": 2,
+        "user_info": 4
+      },
+      "FamilyMembersResponse": {
+        "members": 1,
+        "pagination": 2
+      },
+      "FamilyResponse": {
+        "dynasty_id": 2,
+        "id": 1,
+        "members": 3
+      },
+      "FeatureCoordinate": {
+        "id": 1,
+        "x": 2,
+        "y": 3
+      },
+      "GetDefaultPermissionsRequest": {
+        "relationship": 1
+      },
+      "GetDynastyRequest": {
+        "dynasty_id": 1
+      },
+      "GetFamilyMembersRequest": {
+        "family_id": 1,
+        "pagination": 2
+      },
+      "GetFamilyRequest": {
+        "dynasty_id": 2,
+        "family_id": 1
+      },
+      "GetJoinRequestRequest": {
+        "request_id": 1,
+        "user_id": 2
+      },
+      "GetPrizeRequest": {
+        "prize_id": 1
+      },
+      "GetPrizesRequest": {
+        "pagination": 2,
+        "user_id": 1
+      },
+      "GetReceivedRequestsRequest": {
+        "pagination": 2,
+        "user_id": 1
+      },
+      "GetSentRequestsRequest": {
+        "pagination": 2,
+        "user_id": 1
+      },
+      "GetUserDynastyRequest": {
+        "user_id": 1
+      },
+      "IntroductionPrize": {
+        "accumulated_capital_reserve": 4,
+        "data_storage": 5,
+        "introduction_profit_increase": 3,
+        "member": 1,
+        "psc": 6,
+        "satisfaction": 2
+      },
+      "JoinRequestResponse": {
+        "created_at": 9,
+        "from_user": 2,
+        "id": 1,
+        "message": 6,
+        "relationship": 5,
+        "request_prize": 8,
+        "status": 4,
+        "to_user": 3,
+        "to_user_info": 7
+      },
+      "JoinRequestsResponse": {
+        "pagination": 2,
+        "requests": 1
+      },
+      "PrizeResponse": {
+        "prize": 1
+      },
+      "PrizesResponse": {
+        "pagination": 2,
+        "prizes": 1
+      },
+      "RejectJoinRequestRequest": {
+        "request_id": 1,
+        "user_id": 2
+      },
+      "SearchUsersRequest": {
+        "search_term": 1
+      },
+      "SearchUsersResponse": {
+        "data": 1
+      },
+      "SendJoinRequestRequest": {
+        "from_user_id": 1,
+        "message": 4,
+        "permissions": 5,
+        "relationship": 3,
+        "to_user_id": 2
+      },
+      "SetChildPermissionsRequest": {
+        "child_user_id": 1,
+        "parent_user_id": 2,
+        "permissions": 3
+      },
+      "UpdateDynastyFeatureRequest": {
+        "dynasty_id": 1,
+        "feature_id": 2,
+        "user_id": 3
+      },
+      "UserSearchLevelGem": {
+        "id": 1,
+        "image": 3,
+        "name": 2
+      },
+      "UserSearchLevelItem": {
+        "gem": 3,
+        "id": 1,
+        "slug": 2
+      },
+      "UserSearchResult": {
+        "age": 7,
+        "code": 2,
+        "id": 1,
+        "image": 4,
+        "level": 5,
+        "levels": 8,
+        "name": 3,
+        "verified": 6
+      }
+    },
+    "proto/core/features.proto": {
+      "AcceptBuyRequestRequest": {
+        "request_id": 1,
+        "seller_id": 2
+      },
+      "AddFeatureImagesRequest": {
+        "feature_id": 1,
+        "image_urls": 2
+      },
+      "AddMyFeatureImagesRequest": {
+        "content_types": 5,
+        "feature_id": 2,
+        "filenames": 4,
+        "image_data": 3,
+        "user_id": 1
+      },
+      "BuildFeatureRequest": {
+        "building_model_id": 2,
+        "feature_id": 1,
+        "information": 6,
+        "launched_satisfaction": 3,
+        "position": 5,
+        "rotation": 4
+      },
+      "BuildFeatureResponse": {
+        "feature": 1
+      },
+      "BuildPackageResponse": {
+        "coordinates": 2,
+        "models": 1
+      },
+      "Building": {
+        "bubble_diameter": 8,
+        "construction_end_date": 4,
+        "construction_start_date": 3,
+        "id": 1,
+        "information": 9,
+        "launched_satisfaction": 5,
+        "model": 2,
+        "position": 7,
+        "rotation": 6
+      },
+      "BuildingEntryConfig": {
+        "about": 4,
+        "feature_id": 1,
+        "fee_irr": 3,
+        "fee_psc": 2,
+        "is_active": 7,
+        "level_scope_type": 5,
+        "level_slug": 6
+      },
+      "BuildingEntryCoupon": {
+        "code": 3,
+        "discount_percentage": 4,
+        "feature_id": 2,
+        "id": 1,
+        "max_usage_count": 5,
+        "real_usage_count": 6
+      },
+      "BuildingEntryCouponResponse": {
+        "coupon": 1
+      },
+      "BuildingInformation": {
+        "activity_line": 1,
+        "address": 3,
+        "description": 6,
+        "name": 2,
+        "postal_code": 4,
+        "website": 5
+      },
+      "BuildingModel": {
+        "attributes": 6,
+        "file": 7,
+        "id": 1,
+        "images": 5,
+        "model_id": 2,
+        "name": 3,
+        "required_satisfaction": 8,
+        "sku": 4
+      },
+      "BuildingResponse": {
+        "building": 3,
+        "message": 2,
+        "success": 1
+      },
+      "BuildingsResponse": {
+        "buildings": 1
+      },
+      "BuyFeatureRequest": {
+        "buyer_id": 2,
+        "feature_id": 1,
+        "price_irr": 4,
+        "price_psc": 3
+      },
+      "BuyFeatureResponse": {
+        "feature": 3,
+        "message": 2,
+        "success": 1
+      },
+      "BuyRequestResponse": {
+        "buyer": 2,
+        "created_at": 12,
+        "feature_coordinates": 10,
+        "feature_id": 4,
+        "feature_properties": 9,
+        "id": 1,
+        "note": 6,
+        "price_irr": 8,
+        "price_psc": 7,
+        "requested_grace_period": 11,
+        "seller": 3,
+        "status": 5
+      },
+      "BuyRequestsResponse": {
+        "buy_requests": 1
+      },
+      "BuyerInfo": {
+        "code": 2,
+        "id": 1,
+        "profile_photo": 3
+      },
+      "CitizenBuildingChartData": {
+        "completed": 1
+      },
+      "CitizenBuildingItem": {
+        "area": 3,
+        "building_id": 1,
+        "construction_end_date": 7,
+        "density": 6,
+        "empty_units": 5,
+        "images": 8,
+        "karbari": 2,
+        "visitors": 4
+      },
+      "CitizenBuildingSummaryItem": {
+        "count": 3,
+        "karbari": 1,
+        "label": 2
+      },
+      "CitizenChartPoint": {
+        "amount": 3,
+        "karbari": 1,
+        "label": 2
+      },
+      "CitizenFeatureCenter": {
+        "x": 1,
+        "y": 2
+      },
+      "CitizenFeatureChartData": {
+        "bought": 1,
+        "sold": 2
+      },
+      "CitizenFeatureItem": {
+        "address": 3,
+        "area": 4,
+        "center": 10,
+        "density": 5,
+        "id": 1,
+        "images": 12,
+        "karbari": 6,
+        "label": 11,
+        "owner_code": 7,
+        "price_irr": 9,
+        "price_psc": 8,
+        "vod_id": 2
+      },
+      "CitizenFeatureMapMarker": {
+        "center": 2,
+        "id": 1,
+        "karbari": 3
+      },
+      "CitizenFeatureSummaryItem": {
+        "bought_count": 4,
+        "current_count": 3,
+        "karbari": 1,
+        "label": 2,
+        "sold_count": 5
+      },
+      "CompletedBuilding": {
+        "density": 6,
+        "feature_id": 2,
+        "feature_properties_id": 3,
+        "id": 1,
+        "karbari": 9,
+        "length": 7,
+        "width": 8
+      },
+      "Coordinate": {
+        "geometry_id": 2,
+        "id": 1,
+        "x": 3,
+        "y": 4
+      },
+      "CreateBuildingEntryCouponRequest": {
+        "code": 2,
+        "discount_percentage": 3,
+        "feature_id": 1,
+        "max_usage_count": 4
+      },
+      "CreateSellRequestRequest": {
+        "feature_id": 1,
+        "minimum_price_percentage": 5,
+        "price_irr": 4,
+        "price_psc": 3,
+        "seller_id": 2
+      },
+      "DeleteBuyRequestRequest": {
+        "buyer_id": 2,
+        "request_id": 1
+      },
+      "DeleteSellRequestRequest": {
+        "sell_request_id": 1,
+        "seller_id": 2
+      },
+      "DestroyBuildingRequest": {
+        "building_model_id": 2,
+        "feature_id": 1
+      },
+      "EnterBuildingRequest": {
+        "coupon_code": 2,
+        "feature_id": 1
+      },
+      "EnterBuildingResponse": {
+        "message": 2,
+        "success": 1
+      },
+      "ExitBuildingRequest": {
+        "feature_id": 1
+      },
+      "ExitBuildingResponse": {
+        "message": 2,
+        "success": 1
+      },
+      "Feature": {
+        "building_models": 11,
+        "geometry": 6,
+        "id": 1,
+        "images": 7,
+        "is_for_sale": 12,
+        "is_hourly_profit_active": 10,
+        "is_owned_by_auth_user": 8,
+        "latest_sell_request": 13,
+        "map_id": 2,
+        "owner_id": 3,
+        "properties": 5,
+        "seller": 9,
+        "type": 4
+      },
+      "FeatureProperties": {
+        "address": 2,
+        "area": 7,
+        "center": 10,
+        "date": 4,
+        "density": 3,
+        "id": 1,
+        "karbari": 9,
+        "label": 6,
+        "minimum_price_percentage": 15,
+        "owner": 11,
+        "price_irr": 14,
+        "price_psc": 13,
+        "region": 8,
+        "rgb": 12,
+        "stability": 5
+      },
+      "FeatureResponse": {
+        "feature": 1
+      },
+      "FeatureTradeHistoryDateTime": {
+        "date": 1,
+        "formatted": 5,
+        "month_name": 2,
+        "time": 4,
+        "year": 3
+      },
+      "FeatureTradeHistoryItem": {
+        "date_time": 5,
+        "id": 1,
+        "participant_code": 3,
+        "participant_label": 4,
+        "price": 6,
+        "type": 2
+      },
+      "FeatureTradeHistoryPaginationMeta": {
+        "current_page": 1,
+        "from": 2,
+        "last_page": 3,
+        "path": 4,
+        "per_page": 5,
+        "to": 6,
+        "total": 7
+      },
+      "FeatureTradeHistoryPrice": {
+        "color": 4,
+        "color_amount": 6,
+        "color_name": 5,
+        "price_irr": 3,
+        "price_psc": 2,
+        "type": 1
+      },
+      "FeaturesResponse": {
+        "features": 1
+      },
+      "Geometry": {
+        "coordinates": 4,
+        "feature_id": 2,
+        "id": 1,
+        "type": 3
+      },
+      "GetBuildPackageRequest": {
+        "feature_id": 1,
+        "page": 2
+      },
+      "GetBuildingEntryConfigRequest": {
+        "feature_id": 1
+      },
+      "GetBuildingEntryConfigResponse": {
+        "config": 1
+      },
+      "GetBuildingsRequest": {
+        "feature_id": 1
+      },
+      "GetCitizenBuildingChartRequest": {
+        "allowed_karbaris": 3,
+        "period": 2,
+        "user_id": 1
+      },
+      "GetCitizenBuildingChartResponse": {
+        "data": 1,
+        "period": 2
+      },
+      "GetCitizenBuildingSummaryRequest": {
+        "allowed_karbaris": 2,
+        "user_id": 1
+      },
+      "GetCitizenBuildingSummaryResponse": {
+        "data": 1
+      },
+      "GetCitizenFeatureChartRequest": {
+        "allowed_karbaris": 3,
+        "period": 2,
+        "user_id": 1
+      },
+      "GetCitizenFeatureChartResponse": {
+        "data": 1,
+        "period": 2
+      },
+      "GetCitizenFeatureSummaryRequest": {
+        "allowed_karbaris": 3,
+        "period": 2,
+        "user_id": 1
+      },
+      "GetCitizenFeatureSummaryResponse": {
+        "data": 1,
+        "period": 2
+      },
+      "GetFeatureRequest": {
+        "feature_id": 1
+      },
+      "GetFeatureTradeHistoryRequest": {
+        "feature_id": 1,
+        "page": 2
+      },
+      "GetFeatureTradeHistoryResponse": {
+        "data": 1,
+        "links": 2,
+        "meta": 3
+      },
+      "GetHourlyProfitTimePercentageRequest": {
+        "user_id": 1
+      },
+      "GetHourlyProfitTimePercentageResponse": {
+        "percentage": 1
+      },
+      "GetHourlyProfitsRequest": {
+        "page": 2,
+        "page_size": 3,
+        "user_id": 1
+      },
+      "GetMapBorderResponse": {
+        "data": 1
+      },
+      "GetMapRequest": {
+        "map_id": 1
+      },
+      "GetMapResponse": {
+        "map": 1
+      },
+      "GetMyFeatureRequest": {
+        "feature_id": 2,
+        "user_id": 1
+      },
+      "GetMyFeaturesRequest": {
+        "user_id": 1
+      },
+      "GetProfitsByApplicationRequest": {
+        "karbari": 2,
+        "user_id": 1
+      },
+      "GetSingleProfitRequest": {
+        "profit_id": 1,
+        "user_id": 2
+      },
+      "GracePeriodResponse": {
+        "approved": 1,
+        "message": 2
+      },
+      "HourlyProfit": {
+        "amount": 5,
+        "asset": 4,
+        "dead_line": 6,
+        "feature_db_id": 8,
+        "feature_id": 2,
+        "id": 1,
+        "is_active": 7,
+        "karbari": 10,
+        "properties_id": 9,
+        "user_id": 3
+      },
+      "HourlyProfitResponse": {
+        "profit": 1,
+        "success": 2
+      },
+      "HourlyProfitsResponse": {
+        "has_more": 5,
+        "profits": 1,
+        "total_amozeshi_profit": 4,
+        "total_maskoni_profit": 2,
+        "total_tejari_profit": 3
+      },
+      "Image": {
+        "id": 1,
+        "url": 2
+      },
+      "IsicCode": {
+        "code": 3,
+        "id": 1,
+        "name": 2,
+        "verified": 4
+      },
+      "ListBuildingEntryCouponsRequest": {
+        "feature_id": 1
+      },
+      "ListBuildingEntryCouponsResponse": {
+        "coupons": 1
+      },
+      "ListBuyRequestsRequest": {
+        "buyer_id": 1
+      },
+      "ListCitizenBuildingsRequest": {
+        "allowed_karbaris": 2,
+        "page": 3,
+        "user_id": 1
+      },
+      "ListCitizenBuildingsResponse": {
+        "data": 1,
+        "links": 2,
+        "meta": 3
+      },
+      "ListCitizenFeaturesRequest": {
+        "allowed_karbaris": 2,
+        "page": 4,
+        "per_page": 5,
+        "search": 3,
+        "user_id": 1
+      },
+      "ListCitizenFeaturesResponse": {
+        "data": 1,
+        "links": 2,
+        "map_markers": 4,
+        "meta": 3
+      },
+      "ListCompletedBuildingsRequest": {
+        "page": 1
+      },
+      "ListCompletedBuildingsResponse": {
+        "data": 1,
+        "links": 2,
+        "meta": 3
+      },
+      "ListFeatureSellRequestsRequest": {
+        "feature_id": 1
+      },
+      "ListFeaturesRequest": {
+        "load_buildings": 2,
+        "points": 1,
+        "user_features_location": 3
+      },
+      "ListIsicCodesRequest": {
+        "page": 1,
+        "search": 2
+      },
+      "ListIsicCodesResponse": {
+        "data": 1,
+        "links": 2,
+        "meta": 3
+      },
+      "ListMapsResponse": {
+        "maps": 1
+      },
+      "ListMyFeaturesRequest": {
+        "filter": 4,
+        "page": 2,
+        "search": 3,
+        "user_id": 1
+      },
+      "ListMyFeaturesResponse": {
+        "data": 1,
+        "links": 2,
+        "meta": 3
+      },
+      "ListReceivedBuyRequestsRequest": {
+        "seller_id": 1
+      },
+      "ListSellRequestsRequest": {
+        "seller_id": 1
+      },
+      "Map": {
+        "address": 8,
+        "area": 7,
+        "border_coordinates": 6,
+        "central_point_coordinates": 4,
+        "color": 3,
+        "features": 10,
+        "id": 1,
+        "name": 2,
+        "published_at": 9,
+        "sold_features_percentage": 5
+      },
+      "MapBorderData": {
+        "border_coordinates": 1
+      },
+      "MapFeatureCount": {
+        "sold": 1
+      },
+      "MapFeatures": {
+        "amoozeshi": 3,
+        "maskoni": 1,
+        "tejari": 2
+      },
+      "PaginationLinks": {
+        "first": 1,
+        "last": 2,
+        "next": 4,
+        "prev": 3
+      },
+      "ProfitsByApplicationResponse": {
+        "success": 2,
+        "total_amount": 1
+      },
+      "RejectBuyRequestRequest": {
+        "request_id": 1,
+        "seller_id": 2
+      },
+      "RemoveMyFeatureImageRequest": {
+        "feature_id": 2,
+        "image_id": 3,
+        "user_id": 1
+      },
+      "RequestGracePeriodRequest": {
+        "buyer_id": 2,
+        "grace_period": 3,
+        "request_id": 1
+      },
+      "SearchFeatureCoordinate": {
+        "id": 1,
+        "x": 2,
+        "y": 3
+      },
+      "SearchFeatureResult": {
+        "address": 3,
+        "coordinates": 8,
+        "feature_properties_id": 2,
+        "id": 1,
+        "karbari": 4,
+        "latest_sell_request": 9,
+        "owner_code": 7,
+        "price_irr": 6,
+        "price_psc": 5
+      },
+      "SearchFeaturesRequest": {
+        "search_term": 1
+      },
+      "SearchFeaturesResponse": {
+        "data": 1
+      },
+      "SellRequestResponse": {
+        "created_at": 7,
+        "feature_coordinates": 9,
+        "feature_id": 3,
+        "feature_properties": 8,
+        "id": 1,
+        "price_irr": 5,
+        "price_psc": 4,
+        "seller_id": 2,
+        "status": 6
+      },
+      "SellRequestsResponse": {
+        "sell_requests": 1
+      },
+      "Seller": {
+        "code": 3,
+        "id": 1,
+        "name": 2
+      },
+      "SellerInfo": {
+        "code": 2,
+        "id": 1
+      },
+      "SendBuyRequestRequest": {
+        "buyer_id": 2,
+        "feature_id": 1,
+        "note": 5,
+        "price_irr": 4,
+        "price_psc": 3
+      },
+      "SetBuildingEntryConfigRequest": {
+        "about": 4,
+        "feature_id": 1,
+        "fee_irr": 3,
+        "fee_psc": 2,
+        "is_active": 7,
+        "level_scope_type": 5,
+        "level_slug": 6
+      },
+      "SetBuildingEntryConfigResponse": {
+        "config": 1
+      },
+      "SimplePaginationMeta": {
+        "current_page": 1,
+        "path": 2,
+        "per_page": 3
+      },
+      "UpdateBuildingInformationRequest": {
+        "building_model_id": 2,
+        "feature_id": 1,
+        "information": 3
+      },
+      "UpdateBuildingInformationResponse": {
+        "information": 1
+      },
+      "UpdateBuildingRequest": {
+        "building_model_id": 2,
+        "feature_id": 1,
+        "information": 6,
+        "launched_satisfaction": 3,
+        "position": 5,
+        "rotation": 4
+      },
+      "UpdateFeatureRequest": {
+        "feature_id": 1,
+        "properties": 2
+      },
+      "UpdateGracePeriodRequest": {
+        "grace_period_days": 3,
+        "request_id": 1,
+        "seller_id": 2
+      },
+      "UpdateMyFeatureRequest": {
+        "feature_id": 2,
+        "minimum_price_percentage": 3,
+        "user_id": 1
+      },
+      "UpdateMyFeatureResponse": {
+        "price_irr": 2,
+        "price_psc": 1
+      }
+    },
+    "proto/core/financial.proto": {
+      "CreateOrderRequest": {
+        "amount": 2,
+        "asset": 3,
+        "user_id": 1
+      },
+      "CreateOrderResponse": {
+        "link": 1
+      },
+      "GetStorePackagesRequest": {
+        "codes": 1
+      },
+      "GetStorePackagesResponse": {
+        "packages": 1
+      },
+      "HandleCallbackRequest": {
+        "additional_params": 4,
+        "order_id": 1,
+        "res_code": 3,
+        "token": 2
+      },
+      "HandleCallbackResponse": {
+        "redirect_url": 1
+      },
+      "Order": {
+        "amount": 4,
+        "asset": 3,
+        "created_at": 6,
+        "id": 1,
+        "status": 5,
+        "updated_at": 7,
+        "user_id": 2
+      },
+      "Package": {
+        "amount": 4,
+        "asset": 3,
+        "code": 2,
+        "id": 1,
+        "image": 6,
+        "unit_price": 5
+      },
+      "Payment": {
+        "amount": 6,
+        "card_pan": 4,
+        "created_at": 8,
+        "gateway": 5,
+        "id": 1,
+        "product": 7,
+        "ref_id": 3,
+        "updated_at": 9,
+        "user_id": 2
+      },
+      "Transaction": {
+        "action": 5,
+        "amount": 4,
+        "asset": 3,
+        "created_at": 11,
+        "id": 1,
+        "payable_id": 10,
+        "payable_type": 9,
+        "ref_id": 8,
+        "status": 6,
+        "token": 7,
+        "updated_at": 12,
+        "user_id": 2
+      }
+    },
+    "proto/core/levels.proto": {
+      "ClaimPrizeRequest": {
+        "level_id": 2,
+        "user_id": 1
+      },
+      "ClaimPrizeResponse": {
+        "message": 2,
+        "success": 1
+      },
+      "GetLevelGemRequest": {
+        "level_id": 1,
+        "level_slug": 2
+      },
+      "GetLevelGeneralInfoRequest": {
+        "level_id": 1,
+        "level_slug": 2
+      },
+      "GetLevelGiftRequest": {
+        "level_id": 1,
+        "level_slug": 2
+      },
+      "GetLevelLicensesRequest": {
+        "level_id": 1,
+        "level_slug": 2
+      },
+      "GetLevelMetadataRequest": {
+        "level_ids": 1
+      },
+      "GetLevelMetadataResponse": {
+        "levels": 1
+      },
+      "GetLevelPrizesRequest": {
+        "level_id": 1,
+        "level_slug": 2
+      },
+      "GetLevelRequest": {
+        "level_id": 1,
+        "level_slug": 2
+      },
+      "GetUserActivitiesRequest": {
+        "limit": 2,
+        "user_id": 1
+      },
+      "GetUserLevelRequest": {
+        "user_id": 1
+      },
+      "Level": {
+        "background_image": 6,
+        "gem": 9,
+        "gem_png_image": 12,
+        "general_info": 7,
+        "gift": 10,
+        "id": 1,
+        "image_url": 5,
+        "licenses": 11,
+        "name": 2,
+        "prize": 8,
+        "score": 4,
+        "slug": 3
+      },
+      "LevelGem": {
+        "color": 8,
+        "description": 4,
+        "designer": 14,
+        "encryption": 13,
+        "fbx_file": 12,
+        "has_animation": 9,
+        "id": 1,
+        "level_id": 2,
+        "lines": 10,
+        "name": 3,
+        "png_file": 11,
+        "points": 6,
+        "thread": 5,
+        "volume": 7
+      },
+      "LevelGemResponse": {
+        "gem": 1
+      },
+      "LevelGeneralInfo": {
+        "creation_date": 16,
+        "description": 5,
+        "designer": 14,
+        "english_font": 8,
+        "fbx_file": 18,
+        "file_volume": 9,
+        "gif_file": 19,
+        "has_animation": 13,
+        "id": 1,
+        "level_id": 2,
+        "lines": 12,
+        "model_designer": 15,
+        "persian_font": 7,
+        "png_file": 17,
+        "points": 11,
+        "rank": 4,
+        "score": 3,
+        "subcategories": 6,
+        "used_colors": 10
+      },
+      "LevelGeneralInfoResponse": {
+        "general_info": 1
+      },
+      "LevelGift": {
+        "description": 4,
+        "designer": 12,
+        "end_vod_id": 23,
+        "fbx_file": 18,
+        "features": 8,
+        "gif_file": 19,
+        "has_animation": 16,
+        "id": 1,
+        "level_id": 2,
+        "monthly_capacity_count": 5,
+        "name": 3,
+        "png_file": 17,
+        "rent": 20,
+        "sell": 9,
+        "sell_capacity": 7,
+        "seller_link": 11,
+        "start_vod_id": 22,
+        "store_capacity": 6,
+        "three_d_model_lines": 15,
+        "three_d_model_points": 14,
+        "three_d_model_volume": 13,
+        "vod_count": 21,
+        "vod_document_registration": 10
+      },
+      "LevelGiftResponse": {
+        "gift": 1
+      },
+      "LevelLicense": {
+        "access_to_answer_questions_unit": 17,
+        "add_memeber_to_union": 4,
+        "city_counsile_entry": 8,
+        "create_challenge_questions": 18,
+        "create_union": 3,
+        "delete_image": 13,
+        "establish_property_on_surface": 10,
+        "establish_special_residential_property": 9,
+        "gate_license": 6,
+        "id": 1,
+        "inter_level_general_points": 14,
+        "inter_level_special_points": 15,
+        "judge_entry": 11,
+        "lawyer_license": 7,
+        "level_id": 2,
+        "observation_license": 5,
+        "rent_out_satisfaction": 16,
+        "upload_image": 12,
+        "upload_music": 19
+      },
+      "LevelLicensesResponse": {
+        "licenses": 1
+      },
+      "LevelMetadata": {
+        "gem": 4,
+        "id": 1,
+        "score": 3,
+        "slug": 2
+      },
+      "LevelPrize": {
+        "blue": 4,
+        "created_at": 9,
+        "effect": 7,
+        "id": 1,
+        "level_id": 2,
+        "psc": 3,
+        "red": 5,
+        "satisfaction": 8,
+        "yellow": 6
+      },
+      "LevelPrizesResponse": {
+        "prize": 1
+      },
+      "LevelResponse": {
+        "level": 1
+      },
+      "LevelsResponse": {
+        "levels": 1
+      },
+      "LogActivityRequest": {
+        "device": 4,
+        "event_type": 2,
+        "ip": 3,
+        "user_id": 1
+      },
+      "LogActivityResponse": {
+        "activity_id": 2,
+        "success": 1
+      },
+      "RecordDepositRequest": {
+        "amount": 2,
+        "user_id": 1
+      },
+      "RecordDepositResponse": {
+        "success": 1
+      },
+      "RecordFollowerRequest": {
+        "user_id": 1
+      },
+      "RecordFollowerResponse": {
+        "success": 1
+      },
+      "RecordTradeRequest": {
+        "irr_amount": 2,
+        "psc_amount": 3,
+        "user_id": 1
+      },
+      "RecordTradeResponse": {
+        "success": 1
+      },
+      "UpdateActivityScoreRequest": {
+        "user_id": 1
+      },
+      "UpdateActivityScoreResponse": {
+        "level_up": 3,
+        "new_level_id": 4,
+        "new_score": 2,
+        "success": 1
+      },
+      "UserActivitiesResponse": {
+        "activities": 1,
+        "user_log": 2
+      },
+      "UserActivity": {
+        "end": 4,
+        "id": 1,
+        "ip": 6,
+        "start": 3,
+        "total": 5,
+        "user_id": 2
+      },
+      "UserLevelResponse": {
+        "latest_level": 1,
+        "previous_levels": 2,
+        "score_percentage_to_next_level": 3,
+        "user_score": 4
+      },
+      "UserLog": {
+        "activity_hours": 6,
+        "deposit_amount": 5,
+        "followers_count": 4,
+        "id": 1,
+        "score": 7,
+        "transactions_count": 3,
+        "user_id": 2
+      }
+    },
+    "proto/core/notifications.proto": {
+      "EmailResponse": {
+        "message_id": 2,
+        "sent": 1
+      },
+      "GetNotificationRequest": {
+        "notification_id": 1,
+        "user_id": 2
+      },
+      "GetNotificationsRequest": {
+        "pagination": 2,
+        "unread_only": 3,
+        "user_id": 1
+      },
+      "MarkAllAsReadRequest": {
+        "user_id": 1
+      },
+      "MarkAsReadRequest": {
+        "notification_id": 1,
+        "user_id": 2
+      },
+      "Notification": {
+        "created_at": 7,
+        "data": 5,
+        "id": 1,
+        "message": 4,
+        "read_at": 6,
+        "title": 3,
+        "type": 2
+      },
+      "NotificationResponse": {
+        "id": 1,
+        "sent": 2
+      },
+      "NotificationsResponse": {
+        "notifications": 1,
+        "pagination": 2
+      },
+      "SMSResponse": {
+        "message_id": 2,
+        "sent": 1,
+        "status": 3
+      },
+      "SendEmailRequest": {
+        "bcc": 6,
+        "body": 3,
+        "cc": 5,
+        "html_body": 4,
+        "subject": 2,
+        "to": 1
+      },
+      "SendNotificationRequest": {
+        "data": 5,
+        "message": 4,
+        "send_email": 7,
+        "send_sms": 6,
+        "sms_template": 8,
+        "sms_tokens": 9,
+        "title": 3,
+        "type": 2,
+        "user_id": 1
+      },
+      "SendOTPRequest": {
+        "code": 2,
+        "phone": 1,
+        "reason": 3
+      },
+      "SendSMSRequest": {
+        "message": 2,
+        "phone": 1,
+        "template": 3,
+        "tokens": 4
+      }
+    },
+    "proto/core/social.proto": {
+      "AdvertisementResource": {
+        "code": 1,
+        "description": 3,
+        "ends_at": 5,
+        "image_url": 7,
+        "investment_asset": 9,
+        "investment_value": 4,
+        "prize_per_question": 10,
+        "title": 2,
+        "url": 8,
+        "video_url": 6
+      },
+      "AnswerResource": {
+        "id": 1,
+        "image": 3,
+        "is_correct": 4,
+        "title": 2,
+        "vote_percentage": 5
+      },
+      "FollowPermissions": {
+        "follow": 1,
+        "remove_follower": 3,
+        "unfollow": 2
+      },
+      "FollowRequest": {
+        "target_user_id": 2,
+        "user_id": 1
+      },
+      "FollowResource": {
+        "can": 8,
+        "code": 3,
+        "followed": 7,
+        "id": 1,
+        "level": 4,
+        "name": 2,
+        "online": 5,
+        "profile_photo": 6
+      },
+      "GetAdvertisementResponse": {
+        "advertisements": 1
+      },
+      "GetFollowersRequest": {
+        "user_id": 1
+      },
+      "GetFollowersResponse": {
+        "data": 1
+      },
+      "GetFollowingRequest": {
+        "user_id": 1
+      },
+      "GetFollowingResponse": {
+        "data": 1
+      },
+      "GetQuestionRequest": {
+        "user_id": 1
+      },
+      "GetQuestionResponse": {
+        "data": 1
+      },
+      "GetTimingsRequest": {
+        "user_id": 1
+      },
+      "GetTimingsResponse": {
+        "data": 1
+      },
+      "QuestionResource": {
+        "answers": 8,
+        "creator_code": 7,
+        "id": 1,
+        "image": 3,
+        "participants": 5,
+        "prize": 4,
+        "prize_type": 9,
+        "title": 2,
+        "views": 6
+      },
+      "RemoveRequest": {
+        "target_user_id": 2,
+        "user_id": 1
+      },
+      "SubmitAnswerRequest": {
+        "answer_id": 3,
+        "question_id": 2,
+        "user_id": 1
+      },
+      "SubmitAnswerResponse": {
+        "data": 1
+      },
+      "TimingsData": {
+        "correct_answers": 5,
+        "display_ad_interval": 1,
+        "display_answer_interval": 3,
+        "display_question_interval": 2,
+        "participants": 4,
+        "views": 7,
+        "wrong_answers": 6
+      },
+      "UnfollowRequest": {
+        "target_user_id": 2,
+        "user_id": 1
+      }
+    },
+    "proto/core/storage.proto": {
+      "ChunkUploadRequest": {
+        "chunk_data": 2,
+        "chunk_index": 3,
+        "content_type": 6,
+        "filename": 5,
+        "total_chunks": 4,
+        "total_size": 7,
+        "upload_id": 1,
+        "upload_path": 8
+      },
+      "ChunkUploadResponse": {
+        "file_path": 6,
+        "file_url": 5,
+        "final_filename": 7,
+        "is_finished": 4,
+        "message": 2,
+        "percentage_done": 3,
+        "success": 1
+      },
+      "CreateImageRequest": {
+        "imageable_id": 2,
+        "imageable_type": 1,
+        "type": 4,
+        "url": 3
+      },
+      "DeleteFileRequest": {
+        "file_path": 1
+      },
+      "DeleteImageRequest": {
+        "image_id": 1
+      },
+      "FileInfo": {
+        "content_type": 4,
+        "created_at": 5,
+        "file_size": 3,
+        "filename": 2,
+        "url": 1
+      },
+      "FileMetadata": {
+        "content_type": 2,
+        "file_size": 3,
+        "filename": 1,
+        "imageable_id": 5,
+        "imageable_type": 4,
+        "upload_path": 6
+      },
+      "FilesResponse": {
+        "files": 1
+      },
+      "GetFileRequest": {
+        "file_path": 1
+      },
+      "GetFileResponse": {
+        "content_type": 2,
+        "data": 1,
+        "file_size": 3
+      },
+      "GetFilesByEntityRequest": {
+        "imageable_id": 2,
+        "imageable_type": 1,
+        "type": 3
+      },
+      "GetImagesRequest": {
+        "imageable_id": 2,
+        "imageable_type": 1,
+        "type": 3
+      },
+      "ImageResponse": {
+        "created_at": 6,
+        "id": 1,
+        "imageable_id": 3,
+        "imageable_type": 2,
+        "type": 5,
+        "url": 4
+      },
+      "ImagesResponse": {
+        "images": 1
+      },
+      "UploadFileRequest": {
+        "chunk_data": 2,
+        "metadata": 1
+      },
+      "UploadFileResponse": {
+        "file_size": 3,
+        "file_url": 1,
+        "filename": 2,
+        "message": 5,
+        "success": 4
+      }
+    },
+    "proto/core/support.proto": {
+      "AddResponseRequest": {
+        "attachment": 4,
+        "response": 3,
+        "ticket_id": 1,
+        "user_id": 2,
+        "user_name": 5
+      },
+      "CloseTicketRequest": {
+        "ticket_id": 1,
+        "user_id": 2
+      },
+      "CloseUserEventReportRequest": {
+        "event_id": 1,
+        "user_id": 2
+      },
+      "CreateNoteRequest": {
+        "attachments": 4,
+        "content": 3,
+        "title": 2,
+        "user_id": 1
+      },
+      "CreateReportRequest": {
+        "description": 5,
+        "image_paths": 7,
+        "reason": 4,
+        "reportable_id": 3,
+        "reportable_type": 2,
+        "url": 6,
+        "user_id": 1
+      },
+      "CreateTicketRequest": {
+        "attachment": 4,
+        "content": 3,
+        "department": 6,
+        "receiver_id": 5,
+        "title": 2,
+        "user_id": 1
+      },
+      "CreateUserEventRequest": {
+        "description": 3,
+        "event_date": 4,
+        "title": 2,
+        "user_id": 1
+      },
+      "DeleteNoteRequest": {
+        "note_id": 1,
+        "user_id": 2
+      },
+      "GetNoteRequest": {
+        "note_id": 1,
+        "user_id": 2
+      },
+      "GetNotesRequest": {
+        "user_id": 1
+      },
+      "GetReportRequest": {
+        "report_id": 1,
+        "user_id": 2
+      },
+      "GetReportsRequest": {
+        "pagination": 2,
+        "user_id": 1
+      },
+      "GetTicketRequest": {
+        "ticket_id": 1,
+        "user_id": 2
+      },
+      "GetTicketsRequest": {
+        "pagination": 2,
+        "received": 4,
+        "status_filter": 3,
+        "user_id": 1
+      },
+      "GetUserEventRequest": {
+        "event_id": 1,
+        "user_id": 2
+      },
+      "GetUserEventsRequest": {
+        "pagination": 2,
+        "user_id": 1
+      },
+      "NoteResponse": {
+        "attachments": 4,
+        "content": 3,
+        "date": 5,
+        "id": 1,
+        "time": 6,
+        "title": 2
+      },
+      "NotesResponse": {
+        "notes": 1
+      },
+      "ReportResponse": {
+        "created_at": 7,
+        "description": 6,
+        "id": 1,
+        "image_paths": 9,
+        "reason": 5,
+        "reportable_id": 4,
+        "reportable_type": 3,
+        "url": 8,
+        "user_id": 2
+      },
+      "ReportUserEventRequest": {
+        "event_description": 4,
+        "event_id": 1,
+        "reporter_id": 2,
+        "suspicious_citizen": 3
+      },
+      "ReportsResponse": {
+        "pagination": 2,
+        "reports": 1
+      },
+      "SendEventReportResponseReply": {
+        "date": 4,
+        "id": 1,
+        "response": 3,
+        "responser_name": 2,
+        "time": 5
+      },
+      "SendEventReportResponseRequest": {
+        "event_id": 1,
+        "responder_id": 2,
+        "responder_name": 4,
+        "response": 3
+      },
+      "TicketResponse": {
+        "attachment": 4,
+        "code": 5,
+        "content": 3,
+        "created_at": 12,
+        "current_user_id": 15,
+        "department": 6,
+        "id": 1,
+        "importance": 8,
+        "messages": 14,
+        "receiver": 10,
+        "responses": 11,
+        "sender": 9,
+        "status": 7,
+        "title": 2,
+        "updated_at": 13
+      },
+      "TicketResponseItem": {
+        "attachment": 4,
+        "author": 8,
+        "created_at": 7,
+        "id": 1,
+        "is_mine": 10,
+        "kind": 11,
+        "response": 3,
+        "responser_id": 6,
+        "responser_name": 5,
+        "role": 9,
+        "ticket_id": 2
+      },
+      "TicketsResponse": {
+        "pagination": 2,
+        "tickets": 1
+      },
+      "UpdateNoteRequest": {
+        "attachments": 5,
+        "content": 4,
+        "note_id": 1,
+        "title": 3,
+        "user_id": 2
+      },
+      "UpdateTicketRequest": {
+        "attachment": 5,
+        "content": 4,
+        "ticket_id": 1,
+        "title": 3,
+        "user_id": 2
+      },
+      "UserEventReportDetail": {
+        "closed": 5,
+        "date": 6,
+        "event_description": 3,
+        "id": 1,
+        "responses": 8,
+        "status": 4,
+        "suspicious_citizen": 2,
+        "time": 7
+      },
+      "UserEventReportResponse": {
+        "created_at": 5,
+        "event_description": 4,
+        "event_id": 2,
+        "id": 1,
+        "suspicious_citizen": 3
+      },
+      "UserEventReportResponseItem": {
+        "date": 4,
+        "id": 1,
+        "response": 3,
+        "responser_name": 2,
+        "time": 5
+      },
+      "UserEventResponse": {
+        "created_at": 6,
+        "description": 4,
+        "device": 8,
+        "event_date": 5,
+        "id": 1,
+        "ip": 7,
+        "report": 10,
+        "status_ok": 9,
+        "title": 3,
+        "user_id": 2
+      },
+      "UserEventsResponse": {
+        "events": 1,
+        "pagination": 2
+      }
+    },
+    "proto/core/training.proto": {
+      "AddCommentInteractionRequest": {
+        "comment_id": 1,
+        "ip_address": 4,
+        "liked": 3,
+        "user_id": 2
+      },
+      "AddCommentRequest": {
+        "content": 3,
+        "user_id": 2,
+        "video_id": 1
+      },
+      "AddInteractionRequest": {
+        "ip_address": 4,
+        "liked": 3,
+        "user_id": 2,
+        "video_id": 1
+      },
+      "AddReplyInteractionRequest": {
+        "ip_address": 4,
+        "liked": 3,
+        "reply_id": 1,
+        "user_id": 2
+      },
+      "AddReplyRequest": {
+        "content": 3,
+        "parent_comment_id": 1,
+        "user_id": 2
+      },
+      "CategoriesResponse": {
+        "categories": 1,
+        "pagination": 2
+      },
+      "CategoryInfo": {
+        "id": 1,
+        "name": 2,
+        "slug": 3
+      },
+      "CategoryResponse": {
+        "description": 4,
+        "icon_url": 8,
+        "id": 1,
+        "image_url": 7,
+        "name": 2,
+        "slug": 3,
+        "stats": 9,
+        "sub_categories": 6,
+        "videos_count": 5
+      },
+      "CommentResponse": {
+        "content": 5,
+        "created_at": 8,
+        "id": 1,
+        "parent_id": 4,
+        "stats": 7,
+        "updated_at": 9,
+        "user": 6,
+        "user_id": 3,
+        "user_interaction": 10,
+        "video_id": 2
+      },
+      "CommentStats": {
+        "dislikes_count": 2,
+        "likes_count": 1,
+        "replies_count": 3
+      },
+      "CommentsResponse": {
+        "comments": 1,
+        "pagination": 2
+      },
+      "DeleteCommentRequest": {
+        "comment_id": 1,
+        "user_id": 2
+      },
+      "DeleteReplyRequest": {
+        "reply_id": 1,
+        "user_id": 2
+      },
+      "GetCategoriesRequest": {
+        "pagination": 1
+      },
+      "GetCategoryRequest": {
+        "slug": 1
+      },
+      "GetCategoryVideosRequest": {
+        "category_slug": 1,
+        "pagination": 2
+      },
+      "GetCommentsRequest": {
+        "pagination": 2,
+        "user_id": 3,
+        "video_id": 1
+      },
+      "GetRepliesRequest": {
+        "comment_id": 1,
+        "pagination": 2
+      },
+      "GetSubCategoryRequest": {
+        "category_slug": 1,
+        "sub_category_slug": 2
+      },
+      "GetVideoByFileNameRequest": {
+        "file_name": 1,
+        "ip_address": 2
+      },
+      "GetVideoRequest": {
+        "ip_address": 3,
+        "slug": 1,
+        "user_id": 2
+      },
+      "GetVideosRequest": {
+        "category_id": 2,
+        "pagination": 1,
+        "sub_category_id": 3
+      },
+      "IncrementViewRequest": {
+        "ip_address": 2,
+        "video_id": 1
+      },
+      "RepliesResponse": {
+        "pagination": 2,
+        "replies": 1
+      },
+      "ReportCommentRequest": {
+        "comment_id": 1,
+        "content": 3,
+        "user_id": 2
+      },
+      "SearchVideosRequest": {
+        "pagination": 2,
+        "query": 1
+      },
+      "SubCategoryInfo": {
+        "description": 4,
+        "icon_url": 7,
+        "id": 1,
+        "image_url": 6,
+        "name": 2,
+        "slug": 3,
+        "stats": 8,
+        "videos_count": 5
+      },
+      "SubCategoryResponse": {
+        "category": 5,
+        "description": 4,
+        "icon_url": 8,
+        "id": 1,
+        "image_url": 7,
+        "name": 2,
+        "slug": 3,
+        "stats": 9,
+        "videos": 10,
+        "videos_count": 6
+      },
+      "UpdateCommentRequest": {
+        "comment_id": 1,
+        "content": 3,
+        "user_id": 2
+      },
+      "UpdateReplyRequest": {
+        "content": 3,
+        "reply_id": 1,
+        "user_id": 2
+      },
+      "VideoResponse": {
+        "category": 10,
+        "created_at": 13,
+        "creator": 9,
+        "creator_code": 8,
+        "description": 4,
+        "file_name": 7,
+        "id": 1,
+        "image_url": 6,
+        "slug": 3,
+        "stats": 12,
+        "sub_category": 11,
+        "title": 2,
+        "user_interaction": 14,
+        "video_url": 5
+      },
+      "VideoStats": {
+        "comments_count": 4,
+        "dislikes_count": 3,
+        "likes_count": 2,
+        "views_count": 1
+      },
+      "VideosResponse": {
+        "pagination": 2,
+        "videos": 1
+      }
+    },
+    "proto/world3d/protos/auth/auth.proto": {
+      "GetMicroserviceUserDataResponse": {
+        "message": 2,
+        "profile": 3,
+        "success": 1
+      },
+      "GetUserDataResponse": {
+        "message": 2,
+        "success": 1,
+        "user": 3
+      },
+      "LoginRequest": {
+        "email": 1,
+        "password": 2,
+        "userName": 3
+      },
+      "LoginResponse": {
+        "accessToken": 3,
+        "expiresIn": 5,
+        "message": 2,
+        "refreshToken": 4,
+        "success": 1,
+        "user": 6
+      },
+      "LogoutRequest": {
+        "refreshToken": 1
+      },
+      "LogoutResponse": {
+        "message": 2,
+        "success": 1
+      },
+      "MicroserviceUserProfile": {
+        "avatar": 4,
+        "code": 3,
+        "lastSyncAtUnix": 6,
+        "microserviceId": 1,
+        "microserviceUserName": 5,
+        "name": 2
+      },
+      "RefreshRequest": {
+        "refreshToken": 1
+      },
+      "RefreshResponse": {
+        "accessToken": 3,
+        "expiresIn": 5,
+        "message": 2,
+        "refreshToken": 4,
+        "success": 1,
+        "user": 6
+      },
+      "RegisterRequest": {
+        "email": 1,
+        "password": 2,
+        "userName": 3
+      },
+      "RegisterResponse": {
+        "accessToken": 3,
+        "expiresIn": 5,
+        "message": 2,
+        "refreshToken": 4,
+        "success": 1,
+        "user": 6
+      }
+    },
+    "proto/world3d/protos/common/common.proto": {
+      "Error": {
+        "code": 1,
+        "message": 2
+      }
+    },
+    "proto/world3d/protos/common/user.proto": {
+      "User": {
+        "createdAtUnix": 3,
+        "email": 2,
+        "id": 1,
+        "userName": 4
+      }
+    },
+    "proto/world3d/protos/health.proto": {
+      "HealthReply": {
+        "message": 2,
+        "ok": 1
+      }
+    },
+    "proto/world3d/protos/realtime/realtime.proto": {
+      "RealtimeEnvelope": {
+        "channel": 2,
+        "id": 3,
+        "payload": 6,
+        "room": 5,
+        "ts": 4,
+        "type": 1
+      }
+    },
+    "proto/world3d/protos/realtime/realtime_stream.proto": {
+      "RealtimeRawJson": {
+        "rawJson": 1
+      }
+    },
+    "proto/world3d/src/voice/npc/voiceNpcPublisher.proto": {
+      "VoiceNpcFrame": {
+        "npc_id": 2,
+        "opus_frame": 6,
+        "sequence": 4,
+        "server_id": 3,
+        "session_id": 1,
+        "timestamp_ms": 5
+      },
+      "VoiceNpcListener": {
+        "connection_id": 2,
+        "user_id": 1
+      },
+      "VoiceNpcOperationResult": {
+        "reason": 2,
+        "success": 1
+      },
+      "VoiceNpcPublishResult": {
+        "accepted_frames": 2,
+        "reason": 4,
+        "rejected_frames": 3,
+        "success": 1
+      },
+      "VoiceNpcRecordingConsentRequest": {
+        "consented": 4,
+        "npc_id": 2,
+        "server_id": 3,
+        "session_id": 1
+      },
+      "VoiceNpcSessionCloseRequest": {
+        "npc_id": 2,
+        "server_id": 3,
+        "session_id": 1
+      },
+      "VoiceNpcSessionRequest": {
+        "listeners": 7,
+        "npc_id": 2,
+        "npc_user_id": 3,
+        "publisher_connection_id": 4,
+        "room_id": 6,
+        "server_id": 5,
+        "session_id": 1
+      },
+      "VoiceNpcSessionResult": {
+        "reason": 2,
+        "session_id": 3,
+        "success": 1
+      }
+    }
   }
 }
