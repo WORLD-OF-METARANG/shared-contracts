@@ -1,62 +1,47 @@
 # GEMINI.md — Canonical AI Agent & Gemini CLI Context (`WORLD-OF-METARANG/shared-contracts` · `REPO-006`)
 
-> **Audit Release:** `AUDIT-v2026.12.19-R3` · **Baseline Commit:** `9ad017ad5bd355cf2bd1a8ac3ece3e097fa1e0b9`  
+> **Audit Release:** `AUDIT-v2026.12.19-R3` · **Governance Constitution:** `v2.9.0`  
 > **Forensic Vault Reference:** `WORLD-OF-METARANG/audit-engine/catalog/architecture-topology/shared-contracts/FORENSIC_DOSSIER.md`
+
+## 0. Autonomous Preflight Bootloader
+Before designing, editing, or opening Pull Requests in `WORLD-OF-METARANG/shared-contracts` (`REPO-006`), AI agents MUST load live governance context:
+- **Local CLI Preflight:** `PYTHONDONTWRITEBYTECODE=1 python3 ../task-hub/scripts/metarang_preflight.py --repos shared-contracts`
+- **Edge MCP Tool (`/mcp/dev`):** `metarang_get_live_governance_context({ "repos": ["shared-contracts"] })`
+- **Living Constitution (`v2.9.0`):** `WORLD-OF-METARANG/executive-specs/constitution/governance-constitution.json`
 
 ## 1. Repository Identity, 4D Taxonomy & Blast Radius
 - **Repository:** `WORLD-OF-METARANG/shared-contracts` (`REPO-006`) · License `AGPL-3.0-only`
-- **Science Branch:** `architecture-topology`
-- **Execution Plane:** `AI-Governance-Specs` (`declarative-schema-or-ci`)
-- **Criticality Tier:** `Tier-0-Constitutional` (`74%` Audit Readiness Score)
-- **Source Footprint:** `57` tracked files, `4671` source/workflow LOC (`4690` total code LOC), `1` test file(s) (`1` test cases), **`63` indexed symbols**.
+- **Science Branch / CI Profile:** `contract-bridge-specs` (`proto-openapi-abi`)
+- **Execution Plane:** `declarative-schema-or-ci` (`AI-Governance-Specs`)
+- **Criticality Tier:** `Tier-0-Constitutional`
+- **Active Fleet Resolution:** Active repositories are resolved dynamically from `WORLD-OF-METARANG/task-hub/schema/repo-registry.json` (`0` hardcoded repository counts per `AE-HC-02`).
 - **Atomic-Lock Peers:** `shared-sdk`, `blockchain-abi`, `core-microservices`, `world-3d-server`, `sso-core`, `i18n-engine`.
 
-## 2. Ground-Truth Module Boundaries & Active Security Alerts
-- **`.github/workflows/contract-breaking-gate.yml` (`21` LOC, `workflow`):** `Contract Schema & Breaking-Change Gate`
-- **`.github/workflows/metarang-core.yml` (`58` LOC, `workflow`):** `MetaRang Unified Governance & CI`
-- **`proto/canonical/v1/auth_bridge.proto` (`35` LOC, `protobuf`):** `CanonicalAuthBridgeService`
-- **`proto/canonical/v1/common.proto` (`22` LOC, `protobuf`):** declarative
-- **`proto/core/auth.proto` (`997` LOC, `protobuf`):** `AuthService`, `UserService`, `ProfileLimitationService`, `KYCService`, `CitizenService`, `PersonalInfoService` (+5 more)
-- **`proto/core/calendar.proto` (`93` LOC, `protobuf`):** `CalendarService`
-- **`proto/core/commercial.proto` (`269` LOC, `protobuf`):** `WalletService`, `TransactionService`, `ReferralService`, `UserVariableService`, `WalletHistoryService`
-- **`proto/core/commercial_rates.proto` (`19` LOC, `protobuf`):** `AssetRateService`
-- **`proto/core/common.proto` (`62` LOC, `protobuf`):** declarative
-- **`proto/core/dynasty.proto` (`287` LOC, `protobuf`):** `DynastyService`, `JoinRequestService`, `FamilyService`, `DynastyPrizeService`
-- **`proto/core/features.proto` (`917` LOC, `protobuf`):** `FeatureService`, `FeatureMarketplaceService`, `FeatureProfitService`, `BuildingService`, `MapsService`, `CitizenFeaturesService` (+2 more)
-- **`proto/core/financial.proto` (`98` LOC, `protobuf`):** `OrderService`, `StoreService`
-- **`proto/core/levels.proto` (`324` LOC, `protobuf`):** `LevelService`, `ActivityService`
-- **`proto/core/notifications.proto` (`115` LOC, `protobuf`):** `NotificationService`, `SMSService`, `EmailService`
-- **`proto/core/social.proto` (`151` LOC, `protobuf`):** `FollowService`, `ChallengeService`
-- **`proto/core/storage.proto` (`138` LOC, `protobuf`):** `FileStorageService`, `ImageService`
-- *…plus `12` additional indexed modules in `code-graph/snapshots/repos/shared-contracts.symbols.json`.*
-
-### Active Forensic Alerts (`AUDIT-v2026.12.19-R3`)
-- **`SEC-SC-01` (CRITICAL)** — `.github/workflows/metarang-core.yml:34, 55`: `security-gate` uses malformed single-brace `GEMINI_API_KEY: ${ secrets.GEMINI_API_KEY }` instead of `${{ secrets.GEMINI_API_KEY }}`, silently passing a literal string to AI Redteam; `ai-spec-gate` also omits `security-gate` from `needs:`.
-- **`SEC-SC-02` (HIGH)** — `abis/index.json, scripts/validate_contracts.py:72, shared-sdk/src/contracts/abis.ts & blockchain-abi/scripts/build-abi-registry.mjs:46`: 3-Way ABI Drift Reconciled: (1) `shared-sdk/src/contracts/abis.ts` exports 11 `const` symbols total (2 chain IDs + 1 aggregate map + only **8** ABIs), omitting `CitizenLevelsPele`, `LevelAssets1155` (48 entries), and `LevelRewardNFTLegacy` (41 entries) present in `shared-contracts/abis/index.json` (11 contracts). (2) All 11 ABI arrays are semantically identical between `shared-contracts` and `blockchain-abi`, yet **all 11 SHA-256 digests & `bundle_sha256` diverge** (`cf221a919611fdd4...` vs `19082e2373813c11...`) because Python `json.dumps()` inserts spaces while Node `JSON.stringify()` is compact.
-- **`SEC-SC-03` (HIGH)** — `scripts/validate_contracts.py:45-83 & schemas/contracts-baseline.lock.json`: `validate_contracts.py` never verifies `abis/index.json:bundle_sha256`, never validates `i18n/locales-manifest.json:bundle_sha256` or per-locale SHA-256s, performs zero OpenAPI 3.1 or `protoc`/`buf` syntax validation, and `contracts-baseline.lock.json` only locks 21/23 `.proto` files (omitting `proto/canonical/v1/{common,auth_bridge}.proto`).
-- **`SEC-SC-04` (MEDIUM)** — `scripts/__pycache__/validate_contracts.cpython-314.pyc & tests/__pycache__/test_contracts_gate.cpython-314.pyc`: 2 compiled Python 3.14 `.pyc` bytecode binaries are committed to `origin/main` because `.gitignore` is completely absent.
+## 2. Canonical Contract Baselines & Guardrails
+- **Arbitrum One ABIs (`abis/index.json` & `abis/*.abi.json`):** `11/11` contracts serialized via compact JSON (`separators=(",", ":")`) with `bundle_sha256: 19082e2373813c11d122093a71fabe70abaa42b3132d20bf883d9d459b62dbd4`, matching `WORLD-OF-METARANG/blockchain-abi` (`dist/index.json`) byte-for-byte.
+- **Protobuf v3 Lock (`proto/**/*.proto` & `schemas/contracts-baseline.lock.json`):** All `23/23` `.proto` files (including `proto/canonical/v1/{common,auth_bridge}.proto`), gRPC services, RPC signatures, and message field tags are locked and syntax-checked in pure Python 3.12 stdlib (`scripts/contract_integrity_checks.py`).
+- **7-Locale i18n Manifest (`i18n/locales-manifest.json`):** `fa`, `en`, `ar`, `ru`, `zh`, `tr`, `ja` (`bundle_sha256: dce100d2e74e3609a89bb7e4de4b044de8bc044cde9c78950c698ea9f91b06f9`).
+- **OpenAPI 3.1 Registry (`openapi/registry-openapi-3.1.json`):** Validates target standard `3.1.0` and all referenced JSON/YAML specifications without third-party runtime dependencies.
+- **AST-Locked Core Algorithm (`CG-ALGO-01`):** `main()` in `scripts/validate_contracts.py` (`ALG-MFL-08`) is invariant-locked.
 
 ## 3. Mandatory Verification & Governance Workflow
 - **No Direct Main Commits:** Every change requires an approved `WORLD-OF-METARANG/task-hub` `Task-UID`, DCO sign-off (`git commit -s`), valid `Citizen-ID`, and `Closes WORLD-OF-METARANG/shared-contracts#<issue>`.
-- **Mandatory Local Verification Command:**
+- **Mandatory Local Verification Commands:**
   ```bash
-  PYTHONDONTWRITEBYTECODE=1 python3 scripts/validate_contracts.py && PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -v
+  (unset PYTHONPATH && PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/validate_contracts.py)
+  PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=. pytest -v tests/
   ```
-- **Zero-Override Invariants:** Enforce LF line endings, 40-char Commit SHA pinning for all third-party GitHub Actions, SHA-256 digests (`hashlib.sha256` / `crypto.subtle`), and zero inline SAST or secret-scanner bypass annotations.
-
-## 4. Autonomous Gemini CLI & MCP Tooling
-- Inspect `code-graph/snapshots/repos/shared-contracts.symbols.json` and call `get_repo_evidence_pack("shared-contracts")` on `audit-engine/mcp/polyrepo-stdio-server.mjs` or `dev_get_repo_topology_impact` on `ai-mcp-server` (`/mcp/dev`) before changing any contract, workflow, or policy boundary.
+- **Zero-Override Invariants:** Enforce strict `LF` line endings, workflow-root `permissions: {}`, 40-char Commit SHA pinning for third-party GitHub Actions, zero committed `.pyc` bytecode binaries, and zero inline scanner bypasses.
 
 ---
 
 <!-- METARANG-GOV-GRAPH:START -->
-## Live Governance Graph & Agent Preflight (`v2.3.0`)
+## Live Governance Graph & Agent Preflight (`v2.9.0`)
 - **Preflight CLI:** `python3 ../task-hub/scripts/metarang_preflight.py --repos shared-contracts --format markdown --live-leases`
 - **Edge MCP Tool:** `metarang_get_live_governance_context({ "repos": ["shared-contracts"] })`
-- **Living Constitution:** [`governance-constitution.json`](https://github.com/WORLD-OF-METARANG/executive-specs/blob/main/constitution/governance-constitution.json) (`v2.3.0` · `AE-MOD-01`, `AE-HC-02`, `GOV-STAGE-11`, `GOV-RCA-12`)
+- **Living Constitution:** [`governance-constitution.json`](https://github.com/WORLD-OF-METARANG/executive-specs/blob/main/constitution/governance-constitution.json) (`v2.9.0` · `AE-MOD-01`, `AE-HC-02`, `GOV-STAGE-11`, `GOV-RCA-12`, `GOV-PRIV-13`, `GOV-DATA-14`, `GOV-AUTONOMY-15`, `GOV-BUGFIRST-16`)
 - **GOV-STAGE-11 Branch Rule:** Non-Dokploy repository (`dokploy_stage_enabled: false`): open DCO-signed PRs directly against `main` with `ci-actions@v2` gates.
 - **Upstream Providers:** None · **Downstream `LOCKSTEP` Consumers:** `blockchain-abi`, `core-microservices`, `executive-specs`, `multiverse-foundation`, `shared-sdk`, `sso-core`, `world-3d-server`
 - **Cataloged `ALG-*` Guards (`CG-ALGO-01`):** `ALG-MFL-08` ([registry](https://github.com/WORLD-OF-METARANG/core-algorithms/blob/main/catalog/algorithms-registry.json))
-- **Local Verification Commands:** `pytest -v tests/`
-- **Master Google Sheet (10 Live Commenter Tabs):** [Discussions_Queue](https://docs.google.com/spreadsheets/d/1kl5UEoJtUgxh6dbB0bJGO4TcqtfdxfSO4j-r-L9JrFk/edit?usp=sharing&gid=1003#gid=1003) · [Repo_Registry](https://docs.google.com/spreadsheets/d/1kl5UEoJtUgxh6dbB0bJGO4TcqtfdxfSO4j-r-L9JrFk/edit?usp=sharing&gid=0#gid=0) · [Issues_Queue](https://docs.google.com/spreadsheets/d/1kl5UEoJtUgxh6dbB0bJGO4TcqtfdxfSO4j-r-L9JrFk/edit?usp=sharing&gid=1002#gid=1002) · [Dashboard_Summary](https://docs.google.com/spreadsheets/d/1kl5UEoJtUgxh6dbB0bJGO4TcqtfdxfSO4j-r-L9JrFk/edit?usp=sharing&gid=1001#gid=1001) · [Repo_Readmes_Master](https://docs.google.com/spreadsheets/d/1kl5UEoJtUgxh6dbB0bJGO4TcqtfdxfSO4j-r-L9JrFk/edit?usp=sharing&gid=656180027#gid=656180027) · [Org_Audit_Snapshots](https://docs.google.com/spreadsheets/d/1kl5UEoJtUgxh6dbB0bJGO4TcqtfdxfSO4j-r-L9JrFk/edit?usp=sharing&gid=1005#gid=1005) · [Contributors_Master](https://docs.google.com/spreadsheets/d/1kl5UEoJtUgxh6dbB0bJGO4TcqtfdxfSO4j-r-L9JrFk/edit?usp=sharing&gid=483767247#gid=483767247) · [Forensic_Bugs_Tracker](https://docs.google.com/spreadsheets/d/1kl5UEoJtUgxh6dbB0bJGO4TcqtfdxfSO4j-r-L9JrFk/edit?usp=sharing&gid=491700838#gid=491700838) · [Historical_Tasks_Catalog](https://docs.google.com/spreadsheets/d/1kl5UEoJtUgxh6dbB0bJGO4TcqtfdxfSO4j-r-L9JrFk/edit?usp=sharing&gid=25717900#gid=25717900) · [Core_Algorithms_Registry](https://docs.google.com/spreadsheets/d/1kl5UEoJtUgxh6dbB0bJGO4TcqtfdxfSO4j-r-L9JrFk/edit?usp=sharing&gid=1804485187#gid=1804485187)
+- **Local Verification Commands:** `(unset PYTHONPATH && PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/validate_contracts.py)` && `PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=. pytest -v tests/`
 <!-- METARANG-GOV-GRAPH:END -->

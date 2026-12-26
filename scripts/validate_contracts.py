@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+"""Canonical contract schema, digest, and breaking-change validator for shared-contracts."""
+from __future__ import annotations
+
 import glob
 import hashlib
 import json
@@ -6,7 +9,14 @@ import os
 import re
 import sys
 
+try:
+    from scripts import contract_integrity_checks as cic
+except ImportError:
+    import contract_integrity_checks as cic  # type: ignore[no-redef]
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+CANONICAL_LOCALES = ["fa", "en", "ar", "ru", "zh", "tr", "ja"]
+HEX64_RE = re.compile(r"^[0-9a-f]{64}$")
 
 
 def read_json(fp: str):
@@ -19,81 +29,71 @@ def read_text(fp: str) -> str:
         return fh.read()
 
 
-def validate_all() -> list[str]:
+def validate_all(root: str | None = None) -> list[str]:
+    base = os.path.abspath(root) if root else ROOT
     errors: list[str] = []
-    lock_path = os.path.join(ROOT, "schemas", "contracts-baseline.lock.json")
+    lock_path = os.path.join(base, "schemas", "contracts-baseline.lock.json")
     lock = read_json(lock_path) if os.path.exists(lock_path) else {"abis": {}, "protos": {}}
 
-    abi_files = sorted(glob.glob(os.path.join(ROOT, "abis", "*.abi.json")))
+    abi_files = sorted(glob.glob(os.path.join(base, "abis", "*.abi.json")))
     if not abi_files:
         errors.append("No normalized *.abi.json files found in abis/")
 
     seen_abis = {}
     for af in abi_files:
         data = read_json(af)
-        for req in ("schema_version", "contractName", "network", "chainId", "abi"):
+        for req in ("schema_version", "contractName", "network", "chainId", "sha256", "abi"):
             if req not in data:
                 errors.append(f"{af}: missing required field '{req}'")
-        if not isinstance(data.get("abi"), list):
+        abi_list = data.get("abi")
+        if not isinstance(abi_list, list):
             errors.append(f"{af}: 'abi' must be a JSON array")
+            abi_list = []
         cname = data.get("contractName", "")
-        sigs = {
+        seen_abis[cname] = {
             f"{e.get('type')}:{e.get('name')}"
-            for e in data.get("abi", [])
+            for e in abi_list
             if isinstance(e, dict) and e.get("name")
         }
-        seen_abis[cname] = sigs
 
     for base_contract, base_sigs in lock.get("abis", {}).items():
         if base_contract not in seen_abis:
             errors.append(f"BREAKING CHANGE: Contract ABI removed -> {base_contract}")
-        else:
-            removed = set(base_sigs) - seen_abis[base_contract]
-            if removed:
-                errors.append(f"BREAKING CHANGE in {base_contract}: removed symbols {sorted(list(removed))}")
+        elif removed := (set(base_sigs) - seen_abis[base_contract]):
+            errors.append(f"BREAKING CHANGE in {base_contract}: removed symbols {sorted(removed)}")
 
-    proto_files = sorted(glob.glob(os.path.join(ROOT, "proto", "**", "*.proto"), recursive=True))
-    if len(proto_files) < 20:
-        errors.append(f"Expected >=20 proto files, found {len(proto_files)}")
-
-    for pf in proto_files:
-        txt = read_text(pf)
-        if "syntax" not in txt:
-            errors.append(f"{pf}: missing syntax declaration")
-        rel = os.path.relpath(pf, ROOT).replace("\\", "/")
-        if rel in lock.get("protos", {}):
-            svcs = set(re.findall(r"^\s*service\s+([A-Za-z0-9_]+)\s*\{", txt, re.MULTILINE))
-            missing_svcs = set(lock["protos"][rel]) - svcs
-            if missing_svcs:
-                errors.append(f"BREAKING CHANGE in {rel}: removed gRPC services {sorted(list(missing_svcs))}")
-
-    oa_reg = os.path.join(ROOT, "openapi", "registry-openapi-3.1.json")
-    if not os.path.exists(oa_reg):
-        errors.append("Missing openapi/registry-openapi-3.1.json")
-
-    abi_idx_path = os.path.join(ROOT, "abis", "index.json")
+    abi_idx_path = os.path.join(base, "abis", "index.json")
     if not os.path.exists(abi_idx_path):
         errors.append("Missing abis/index.json")
     else:
         abi_idx = read_json(abi_idx_path)
-        if abi_idx.get("total_contracts") != 11:
+        contracts = abi_idx.get("contracts", [])
+        if abi_idx.get("total_contracts") != 11 or len(contracts) != 11:
             errors.append(f"Expected 11 contracts in abis/index.json, got {abi_idx.get('total_contracts')}")
-        for item in abi_idx.get("contracts", []):
-            afp = os.path.join(ROOT, item["file"])
-            adata = read_json(afp)
-            actual_sha = hashlib.sha256(json.dumps(adata["abi"]).encode("utf-8")).hexdigest()
-            if item.get("sha256") != actual_sha or adata.get("sha256") != actual_sha:
+        for item in contracts:
+            adata = read_json(os.path.join(base, item["file"]))
+            actual_sha = cic.compact_sha256(adata["abi"])
+            locked_sha = (lock.get("abi_digests") or {}).get(item["contractName"], actual_sha)
+            if item.get("sha256") != actual_sha or adata.get("sha256") != actual_sha or actual_sha != locked_sha:
                 errors.append(f"SHA-256 mismatch on {item['contractName']}")
+        bundle_in = "|".join(f"{c['contractName']}:{c.get('sha256', '')}" for c in contracts)
+        exp_bundle = hashlib.sha256(bundle_in.encode("utf-8")).hexdigest()
+        locked_bundle = lock.get("abi_bundle_sha256", exp_bundle)
+        if abi_idx.get("bundle_sha256") != exp_bundle or exp_bundle != locked_bundle:
+            errors.append("SHA-256 mismatch on abis/index.json:bundle_sha256")
 
-    i18n_man_path = os.path.join(ROOT, "i18n", "locales-manifest.json")
+    i18n_man_path = os.path.join(base, "i18n", "locales-manifest.json")
     if not os.path.exists(i18n_man_path):
         errors.append("Missing i18n/locales-manifest.json")
     else:
         i18n_man = read_json(i18n_man_path)
-        codes = [x.get("code") for x in i18n_man.get("locales", [])]
-        if codes != ["fa", "en", "ar", "ru", "zh", "tr", "ja"]:
-            errors.append(f"Expected 7 canonical locales, found {codes}")
+        locales = i18n_man.get("locales", [])
+        if [x.get("code") for x in locales] != CANONICAL_LOCALES:
+            errors.append("Expected 7 canonical locales in i18n/locales-manifest.json")
+        errors.extend(cic.validate_i18n_digests(base, i18n_man, lock))
 
+    errors.extend(cic.validate_openapi_registry(base))
+    errors.extend(cic.validate_protos_and_lock(base, lock))
     return errors
 
 
